@@ -553,7 +553,7 @@
             <button class="primary-action" id="playExample" type="button">▶ 例字 sun</button>
             <a class="secondary-action" id="dictionaryLink" href="https://dictionary.cambridge.org/pronunciation/english/sun" target="_blank" rel="noopener">Cambridge UK</a>
           </div>
-          <div class="feedback" id="soundTip">牙齒輕輕合近，讓氣流持續送出，不要在尾部加 /uh/。先聽 sun，再模仿目標音。</div>
+          <div class="feedback" id="soundTip">牙齒輕輕合近，讓氣流持續送出，不要在尾部加 「呃」。先聽 sun，再模仿目標音。</div>
         </aside>
       </div>
     </section>
@@ -659,6 +659,7 @@
 
     <footer class="resources">
       <h3>老師與家長參考</h3>
+      <p>英式單音取自 <a href="https://github.com/minormending/learn-letters#audio" target="_blank" rel="noopener">Learn Letters</a>。qu 和 x 用 <a href="https://github.com/purplecomputerorg/openlettersounds" target="_blank" rel="noopener">Open Letter Sounds</a> 的 AI 合成音。弱音和完整例字沿用本站音檔。單音和例字的聲線會有不同。</p>
       <div class="resource-links">
         <a href="https://www.gov.uk/government/publications/choosing-a-phonics-teaching-programme" target="_blank" rel="noopener">GOV.UK：Systematic Synthetic Phonics</a>
         <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/190599/Letters_and_Sounds_-_DFES-00281-2007.pdf" target="_blank" rel="noopener">Letters and Sounds</a>
@@ -670,26 +671,26 @@
 
   <script>
     const sounds = [
-      { g: "s", ipa: "/s/", word: "sun", spellings: "s, ss, c", type: "consonant", group: 1, tip: "牙齒輕輕合近，讓氣流持續送出，不要在尾部加 /uh/。" },
+      { g: "s", ipa: "/s/", word: "sun", spellings: "s, ss, c", type: "consonant", group: 1, tip: "牙齒輕輕合近，讓氣流持續送出，不要在尾部加 「呃」。" },
       { g: "a", ipa: "/æ/", word: "ant", spellings: "a", type: "vowel", group: 1, tip: "嘴巴張開，舌頭放低，讀短音。" },
       { g: "t", ipa: "/t/", word: "top", spellings: "t, tt", type: "consonant", group: 1, tip: "舌尖碰上齒齦後快速放開，聲音要短。" },
       { g: "i", ipa: "/ɪ/", word: "ink", spellings: "i, y", type: "vowel", group: 1, tip: "短促輕鬆，不要拉成長 /ee/。" },
-      { g: "p", ipa: "/p/", word: "pig", spellings: "p, pp", type: "consonant", group: 1, tip: "雙唇輕合後放開，只送出短促氣流。" },
+      { g: "p", ipa: "/p/", word: "pig", spellings: "p, pp", type: "consonant", group: 1, tip: "雙唇合上再放開，讓一小口氣吹到手心。不要讀成字母名 pee。" },
       { g: "n", ipa: "/n/", word: "nest", spellings: "n, nn, kn", type: "consonant", group: 1, tip: "舌尖靠上齒齦，讓聲音由鼻腔送出。" },
 
-      { g: "c k", ipa: "/k/", word: "cat", spellings: "c, k, ck", type: "consonant", group: 2, tip: "舌後部抬起再放開，聲音短而清楚，不要加 /uh/。" },
+      { g: "c k", ipa: "/k/", word: "cat", spellings: "c, k, ck", type: "consonant", group: 2, tip: "舌後部抬起再放開，聲音短而清楚，不要加 「呃」。" },
       { g: "e", ipa: "/e/", word: "egg", spellings: "e, ea", type: "vowel", group: 2, tip: "嘴巴自然張開，讀短而輕的音。" },
       { g: "h", ipa: "/h/", word: "hat", spellings: "h", type: "consonant", group: 2, tip: "張口輕輕呼氣，像在玻璃上呵氣，不要加尾音。" },
-      { g: "r", ipa: "/r/", word: "red", spellings: "r, rr, wr", type: "consonant", group: 2, tip: "舌尖不要碰到口腔頂部，嘴唇稍微收圓。" },
+      { g: "r", ipa: "/r/", word: "red", spellings: "r, rr, wr", type: "consonant", group: 2, tip: "嘴唇稍圓，舌尖抬起但不要碰到上顎。直接接上 red 的 e。" },
       { g: "m", ipa: "/m/", word: "map", spellings: "m, mm, mb", type: "consonant", group: 2, tip: "雙唇合上，讓聲音由鼻腔持續送出。" },
       { g: "d", ipa: "/d/", word: "dog", spellings: "d, dd", type: "consonant", group: 2, tip: "舌尖碰上齒齦後放開，喉嚨會震動。" },
 
       { g: "g", ipa: "/g/", word: "goat", spellings: "g, gg", type: "consonant", group: 3, tip: "舌後部抬起再放開，喉嚨會震動。" },
       { g: "o", ipa: "/ɒ/", word: "hot", spellings: "o, a", type: "vowel", group: 3, tip: "嘴唇略圓，讀短而開的英式音。" },
       { g: "u", ipa: "/ʌ/", word: "sun", spellings: "u, o", type: "vowel", group: 3, tip: "嘴巴自然張開，讀短音，不要拉長。" },
-      { g: "l", ipa: "/l/", word: "leg", spellings: "l, ll", type: "consonant", group: 3, tip: "舌尖碰上齒齦，讓氣流由舌頭兩旁流出。" },
+      { g: "l", ipa: "/l/", word: "leg", spellings: "l, ll", type: "consonant", group: 3, tip: "舌尖碰上門牙後方的牙齦，讓氣流從舌頭兩旁流出。試讀 leg，再跟 red 比較。" },
       { g: "f", ipa: "/f/", word: "fish", spellings: "f, ff, ph", type: "consonant", group: 3, tip: "上門牙輕碰下唇，讓氣流持續送出，不要加尾音。" },
-      { g: "b", ipa: "/b/", word: "bus", spellings: "b, bb", type: "consonant", group: 3, tip: "雙唇輕合後放開並發聲，喉嚨會震動。" },
+      { g: "b", ipa: "/b/", word: "bus", spellings: "b, bb", type: "consonant", group: 3, tip: "雙唇合上再放開。跟 p 比一比，b 送出的氣較少，試讀 bus。" },
 
       { g: "ai", ipa: "/eɪ/", word: "rain", spellings: "ai, ay, a-e", type: "vowel", group: 4, tip: "由 /e/ 平滑滑向 /ɪ/，兩個字母合作發一個音。" },
       { g: "j", ipa: "/dʒ/", word: "jam", spellings: "j, g, ge, dge", type: "consonant", group: 4, tip: "舌頭先擋住氣流，再放開並摩擦發聲，喉嚨有震動。" },
@@ -721,7 +722,7 @@
       { g: "ur ir", ipa: "/ɜː/", word: "bird", spellings: "ur, ir, er, ear", type: "vowel", group: 7, tip: "讀英式長音，舌頭放鬆，尾部不要捲舌。" },
       { g: "ear", ipa: "/ɪə/", word: "hear", spellings: "ear, eer, ere", type: "vowel", group: 7, tip: "由短 /ɪ/ 平滑滑向輕 /ə/，不要分成兩拍。" },
       { g: "air", ipa: "/eə/", word: "chair", spellings: "air, are, ear", type: "vowel", group: 7, tip: "由 /e/ 平滑滑向輕 /ə/，英式讀音不捲舌。" },
-      { g: "ure", ipa: "/ʊə/", word: "pure", spellings: "ure, our", type: "vowel", group: 7, tip: "由短 /ʊ/ 平滑滑向輕 /ə/；pure 的 /p/ 後還有 /j/，英式口音亦可把 /ʊə/ 讀成 /ɔː/。" },
+      { g: "ure", ipa: "/jɔː/", word: "pure", spellings: "ure", type: "vowel", group: 7, tip: "這裏示範兩個音。由 yes 開頭的 /j/ 滑向 /ɔː/，跟在 /p/ 後面。你也可能聽到 /pjʊə/。" },
       { g: "s si", ipa: "/ʒ/", word: "vision", spellings: "s, si, ge", type: "consonant", group: 7, tip: "口形像 /sh/，但要讓喉嚨持續震動；這個音常在字的中間。" }
     ];
 
@@ -729,7 +730,7 @@
       "短元音 CVC：先穩定地把三個音連起來。",
       "雙字母音：兩個字母可以合作發一個音。",
       "元音組合：比較 book 和 moon，兩個 oo 的讀音不同。",
-      "相連輔音：每個輔音都要讀到，但中間不要加 /uh/。",
+      "相連輔音：每個輔音都要讀到，但中間不要加 「呃」。",
       "進階寫法：練習分離二合字母和同音的不同寫法。"
     ];
 
@@ -867,7 +868,7 @@
       "/iː/": "i-long", "/ɪ/": "i-short", "/e/": "e", "/æ/": "a", "/ɑː/": "ar", "/ɒ/": "o-short",
       "/ɔː/": "or", "/ʊ/": "u-short", "/uː/": "u-long", "/ʌ/": "uh", "/ɜː/": "ur", "/ə/": "schwa",
       "/eɪ/": "ai", "/aɪ/": "igh", "/ɔɪ/": "oi", "/əʊ/": "oa", "/aʊ/": "ow",
-      "/ɪə/": "ear", "/eə/": "air", "/ʊə/": "ure", "/ks/": "x", "/kw/": "qu"
+      "/ɪə/": "ear", "/eə/": "air", "/jɔː/": "ure", "/ks/": "x", "/kw/": "qu"
     };
 
     const graphemeIpa = {
@@ -929,11 +930,12 @@
         const cancel = () => finish(new Error('cancel'));
         const timer = setTimeout(()=>finish(new Error('timeout')),15000);
         signal.addEventListener('abort',cancel);
-        player.src = 'assets/phonics-clear/' + file + '.wav';
+        player.src = 'assets/phonics-clear/' + file + '.wav?v=uk-sounds-2';
         player.onended = () => finish();
         player.onerror = () => finish(new Error('audio'));
         player.preservesPitch = true;
-        player.playbackRate = slow() && file.startsWith('words/') ? .87 : 1;
+        // Keep the original voice intact. Follow-along mode changes the pauses.
+        player.playbackRate = 1;
         player.play().catch(error=>{ if(!signal.aborted) finish(error); });
       });
     }
