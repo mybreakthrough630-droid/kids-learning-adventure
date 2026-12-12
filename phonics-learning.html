@@ -659,7 +659,7 @@
 
     <footer class="resources">
       <h3>老師與家長參考</h3>
-      <p>英式單音取自 <a href="https://github.com/minormending/learn-letters#audio" target="_blank" rel="noopener">Learn Letters</a>。qu 和 x 用 <a href="https://github.com/purplecomputerorg/openlettersounds" target="_blank" rel="noopener">Open Letter Sounds</a> 的 AI 合成音。弱音和完整例字沿用本站音檔。單音和例字的聲線會有不同。</p>
+      <p>英式女聲單音取自 <a href="https://github.com/minormending/learn-letters#audio" target="_blank" rel="noopener">Learn Letters</a>。qu 和 x 分別由同一套錄音的 /k/ 接 /w/ 和 /s/ 剪輯而成。全部單字和弱音 /ə/ 使用 <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener">Kokoro</a> 的英式合成女聲 Isabella。單音和單字的聲線略有不同。</p>
       <div class="resource-links">
         <a href="https://www.gov.uk/government/publications/choosing-a-phonics-teaching-programme" target="_blank" rel="noopener">GOV.UK：Systematic Synthetic Phonics</a>
         <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/190599/Letters_and_Sounds_-_DFES-00281-2007.pdf" target="_blank" rel="noopener">Letters and Sounds</a>
@@ -930,7 +930,7 @@
         const cancel = () => finish(new Error('cancel'));
         const timer = setTimeout(()=>finish(new Error('timeout')),15000);
         signal.addEventListener('abort',cancel);
-        player.src = 'assets/phonics-clear/' + file + '.wav?v=uk-sounds-2';
+        player.src = 'assets/phonics-clear/' + file + '.wav?v=uk-female-3';
         player.onended = () => finish();
         player.onerror = () => finish(new Error('audio'));
         player.preservesPitch = true;
