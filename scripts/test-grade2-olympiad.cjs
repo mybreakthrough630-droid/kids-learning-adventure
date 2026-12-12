@@ -23,17 +23,43 @@ function expected(q){
   if(q.topic==='daily'){if(l===1)return n[0]*60+n[1]+n[2];if(l===2)return(n[2]-n[0])*60+n[3]-n[1];if(l===3)return n[0]-n[1]-n[2];if(l===4)return n[2]-2*n[0]-n[1];return(n[0]-n[2])/n[1];}
   throw Error('Unknown topic');
 }
-let checked=0;
+let checked=0,equalities=0;
+// Fixed seed makes failures reproducible, while two extremes cover boundary values.
+let seed=20261212;const originalRandom=Math.random;
+Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+function checkSteps(q){
+  for(const line of q.steps){
+    const remainder=line.match(/(\d+) ÷ (\d+) ＝ (\d+)，餘 (\d+)/);
+    if(remainder){const [,a,b,c,r]=remainder.map(Number);assert.equal(Math.floor(a/b),c);assert.equal(a%b,r);equalities++;continue;}
+    for(const m of line.matchAll(/([\d\s＋－×÷（）]+) ＝ (\d+)/g)){assert.equal(arithmetic(m[1]),Number(m[2]),`${q.topic}/${q.level}: ${line}`);equalities++;}
+  }
+}
+function checkArt(q){const a=q.art,n=nums(q.question),l=q.level;
+  if(q.topic==='clever'&&l<=3){assert.equal(a.operation,'+');assert.equal(a.values.reduce((x,y)=>x+y,0),q.answer);}
+  if(q.topic==='sumdiff'&&l===1){assert.equal(a.total,null);assert.equal(a.small,n[0]);assert.equal(a.difference,n[1]);}
+  if(q.topic==='sumdiff'&&l===4){assert.equal(a.difference,null);assert.equal(a.transfer,n[1]);assert.equal(a.total,n[0]);}
+  if(q.topic==='sharing'){
+    if(l===1||l===5){assert.equal(a.mode,'people');assert.equal(a.groups,n[l===1?1:2]);assert.equal(a.each,null);assert.equal(a.total,n[0]);if(l===5)assert.equal(a.reserve,n[1]);}
+    if(l===2){assert.equal(a.groups,n[0]);assert.equal(a.each,n[1]);assert.equal(a.left,n[2]);}
+    if(l===3||l===4){assert.equal(a.type,'packing');assert.equal(a.capacity,n[1]);assert.equal(a.total,n[0]);assert(!('groups' in a));assert.equal(a.all,l===4);}
+  }
+  if(q.topic==='animals'&&l===2){assert.equal(a.counts[0],n[0]);assert.equal(a.counts[1],null);assert.equal(a.extra,n[1]);}
+  if(q.topic==='daily'&&l<=2){assert.equal(a.start,n[0]*60+n[1]);if(l===1){assert.equal(a.end,null);assert.equal(a.duration,n[2]);}else assert.equal(a.end,n[2]*60+n[3]);}
+  if(q.topic==='ages'){assert(a.facts.length);if(l===5){assert.equal(a.facts[0][1],`${n[0]} 歲`);assert.equal(a.facts[1][1],`${n[1]} 歲`);}}
+  if(q.topic==='ranks')assert(a.facts.length>=2);
+}
 for(const t of api.topics)for(let l=1;l<=5;l++){
   const signatures=new Set();
-  for(let i=0;i<160;i++){
+  for(let i=0;i<600;i++){
     const q=api.make(t.id,l);assert.equal(q.answer,expected(q),`${t.id}/${l}: ${q.question}`);
     assert(Number.isInteger(q.answer)&&q.answer>=0);assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert(q.options.includes(q.answer));
     assert(q.hint&&q.steps.length>=2);assert(!/undefined|NaN|null/.test(q.question+q.steps.join('')));
-    signatures.add(q.question+JSON.stringify(q.art));checked++;
+    checkSteps(q);checkArt(q);signatures.add(q.question+JSON.stringify(q.art));checked++;
   }
   assert(signatures.size>=3,`${t.id}/${l}: insufficient variation`);
 }
+for(const random of [()=>0,()=>.999999]){Math.random=random;for(const t of api.topics)for(let l=1;l<=5;l++){const q=api.make(t.id,l);assert.equal(q.answer,expected(q));checkSteps(q);checkArt(q);checked++;}}
+Math.random=originalRandom;
 // Execute the actual UI script against a minimal DOM; exercise all 60 routes.
 function element(){return{innerHTML:'',textContent:'',hidden:false,dataset:{},className:'',classList:{add(){}},setAttribute(){},replaceChildren(){this.innerHTML='';},addEventListener(name,fn){this[name]=fn;},querySelectorAll(){return[];}};}
 const nodes=new Map(),store={};
@@ -43,6 +69,10 @@ nodes.get('sound').click();
 function click(id,dataset){nodes.get(id).click({target:{closest:()=>({dataset})}});}
 for(const t of api.topics){click('topics',{topic:t.id});for(let l=1;l<=5;l++){
   click('levels',{level:String(l)});assert(nodes.get('question').textContent.length>5);assert(nodes.get('art').innerHTML.length>10);assert.equal((nodes.get('answers').innerHTML.match(/data-value=/g)||[]).length,4);
-  assert(!/undefined|NaN/.test(nodes.get('art').innerHTML));nodes.get('hint').click();nodes.get('explain').click();assert.equal(nodes.get('solution').hidden,false);nodes.get('next').click();assert.equal(nodes.get('solution').hidden,true);
+  assert(!/undefined|NaN/.test(nodes.get('art').innerHTML));
+  if(t.id==='algebra')assert((nodes.get('art').innerHTML.match(/>\+<\/text>/g)||[]).length>=2);
+  if(t.id==='sumdiff'&&l===4){const widths=[...nodes.get('art').innerHTML.matchAll(/height="34"/g)];assert.equal(widths.length,2);assert.equal((nodes.get('art').innerHTML.match(/width="300"/g)||[]).length,2);}
+  if(t.id==='daily'&&l===2)assert.equal((nodes.get('art').innerHTML.match(/r="88"/g)||[]).length,2);
+  nodes.get('hint').click();nodes.get('explain').click();assert.equal(nodes.get('solution').hidden,false);nodes.get('next').click();assert.equal(nodes.get('solution').hidden,true);
 }}
-console.log(`PASS: ${checked} questions checked independently, all 60 topic/level UI routes render with hints, solutions and next-question.`);
+console.log(`PASS: ${checked} questions, ${equalities} explanation equalities; diagram data, boundaries and all 60 topic/level UI routes verified.`);
