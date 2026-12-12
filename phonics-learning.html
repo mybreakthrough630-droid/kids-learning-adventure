@@ -443,12 +443,53 @@
       .mode-button { min-height: 46px; padding: 7px 10px; }
       .practice-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+      .hero { min-height:180px; padding:24px 5%; }
+    .hero h1 {font-size:clamp(26px,4vw,48px)}
+    .hero p:last-child {font-size:17px}
+    .lesson-modes,.filters {flex-wrap:wrap;box-shadow:none}
+    .mode-button {font-size:17px}
+    .mode-button.active,.filter-button.active {background:#174e62;color:white;border-color:#174e62}
+    .player {display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;color:#185565;font-weight:800}
+    #status {flex:1;min-width:145px}
+    .player button,.player select {background:white;border:1px solid #9bbec7;border-radius:10px;padding:9px;font:inherit;color:inherit}
+    .lesson-view {padding-top:8px}
+    .sound-layout {grid-template-columns:1.15fr 1fr;gap:20px}
+    .sound-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sound-card,.sound-focus,.practice-tool,.filters,.lesson-modes,.routine {border-radius:18px}
+    .sound-card {min-height:112px;text-align:center}
+    .sound-focus {box-shadow:0 6px 18px #174e6212;position:static}
+    .focus-letter {float:left;margin-right:16px;width:auto;min-width:92px;height:90px;font-size:42px;padding:8px;border-radius:20px}
+    #focusIpa {margin:4px 0;font-size:25px}
+    .focus-spellings {clear:both}
+    mark {background:#ffe685;color:#7c3519;border-radius:5px}
+    .playing {outline:4px solid #e0961a;outline-offset:2px;background:#fff0ad!important;color:#23334a!important}
+    .route {padding:15px 18px;margin:12px 0;background:#e2f5f0;border-radius:16px;color:#134e49;line-height:1.65}
+    .route p {margin:5px 0 12px}
+    .route button {padding:8px 12px;min-height:42px}
+    #listenChoices button {font-size:24px;min-width:110px}
+    [hidden] {display:none!important}
+    @media(max-width:850px){
+      .sound-layout {grid-template-columns:100%;gap:8px}
+      .sound-card {min-height:92px;padding:5px}
+      .sound-card .grapheme {font-size:26px}
+      .lesson-modes,.filters {display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+      .filters {grid-template-columns:repeat(4,1fr)}
+      .mode-button,.filter-button {padding:5px;font-size:15px}
+      .hero {background-position:60% center;min-height:132px;padding:14px}
+      .hero-copy {width:58%}
+      .hero .eyebrow {font-size:14px}
+      .hero p:last-child {display:none}
+      .section-heading h2 {font-size:24px}
+      .sound-focus {padding:13px}
+      .player {font-size:14px}
+      .player #status {flex-basis:100%}
+    }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">British English · Synthetic Phonics</p>
+      <p class="eyebrow">British Phonics</p>
       <h1>英語拼音樂園</h1>
       <p>聽清楚每個音，將音拼成字，再把字放入句子。</p>
     </div>
@@ -456,25 +497,31 @@
 
   <main>
     <nav class="lesson-modes" aria-label="選擇拼音活動">
-      <button class="mode-button active" type="button" data-view="sounds">英式字母音</button>
-      <button class="mode-button" type="button" data-view="blend">拼讀 Blend</button>
-      <button class="mode-button" type="button" data-view="segment">拆音 Segment</button>
-      <button class="mode-button" type="button" data-view="tricky">Tricky Words</button>
+      <button class="mode-button active" type="button" data-view="sounds">① 學音</button>
+      <button class="mode-button" data-view="listen">② 聽辨</button>
+      <button class="mode-button" type="button" data-view="blend">③ 拼讀</button>
+      <button class="mode-button" type="button" data-view="segment">④ 拆音</button>
+      <button class="mode-button" type="button" data-view="tricky">特別字</button>
       <button class="mode-button" type="button" data-view="plan">每日教學</button>
     </nav>
+    <div class="player">
+      <span id="status" role="status">選一張音卡，聽完再跟讀。</span>
+      <label>節奏 <select id="pace"><option value="slow">慢慢跟讀</option><option value="normal">自然拼讀</option></select></label>
+      <button id="stop">■ 停止</button>
+    </div>
 
     <section class="lesson-view active" id="view-sounds">
       <div class="section-heading">
         <div>
-          <h2>常用英式字母音</h2>
-          <p>依照七組教學次序學純音，再用拼讀和拆音鞏固。</p>
+          <h2>今日學音</h2>
+          <p>每日選一張，聽聲音、看口形提示，再讀例字。</p>
         </div>
         <span class="help-text" id="soundCount">47 sounds</span>
       </div>
 
       <div class="filters" id="soundFilters" aria-label="七組常用字母音">
-        <button class="filter-button active" type="button" data-filter="all">全部音素</button>
-        <button class="filter-button" type="button" data-filter="1">第1組</button>
+        <button class="filter-button" type="button" data-filter="all">全部</button>
+        <button class="filter-button active" type="button" data-filter="1">第1組</button>
         <button class="filter-button" type="button" data-filter="2">第2組</button>
         <button class="filter-button" type="button" data-filter="3">第3組</button>
         <button class="filter-button" type="button" data-filter="4">第4組</button>
@@ -484,15 +531,26 @@
       </div>
 
       <div class="sound-layout">
-        <div class="sound-grid" id="soundGrid"></div>
+        <div style="grid-area:cards">
+          <div class="sound-grid" id="soundGrid"></div>
+          <div class="route">
+            <strong id="goal"></strong><p id="task"></p>
+            <div class="action-row">
+              <button class="secondary-action" id="toListen">聽音選字</button>
+              <button class="secondary-action" id="toBlend"></button>
+              <button class="secondary-action" id="toSegment"></button>
+            </div>
+          </div>
+        </div>
         <aside class="sound-focus" aria-live="polite">
           <div class="focus-letter" id="focusLetter">s</div>
           <h3 id="focusIpa">/s/</h3>
           <p class="focus-word" id="focusWord">sun</p>
           <p class="focus-spellings" id="focusSpellings">第 1 組 · 常見寫法：s, ss, c</p>
           <div class="action-row">
-            <button class="primary-action phoneme-action" id="playPhoneme" type="button">▶ 慢速英式音素 /s/</button>
-            <button class="primary-action" id="playExample" type="button">▶ 慢速英式例字 sun</button>
+            <button class="primary-action" id="demo">▶ 聽音再聽例字</button>
+            <button class="primary-action phoneme-action" id="playPhoneme" type="button">▶ 單聽 /s/</button>
+            <button class="primary-action" id="playExample" type="button">▶ 例字 sun</button>
             <a class="secondary-action" id="dictionaryLink" href="https://dictionary.cambridge.org/pronunciation/english/sun" target="_blank" rel="noopener">Cambridge UK</a>
           </div>
           <div class="feedback" id="soundTip">牙齒輕輕合近，讓氣流持續送出，不要在尾部加 /uh/。先聽 sun，再模仿目標音。</div>
@@ -500,11 +558,21 @@
       </div>
     </section>
 
+    <section class="lesson-view" id="view-listen">
+      <div class="practice-tool">
+        <h2>聽一聽，選一選</h2>
+        <p id="listenPrompt"></p>
+        <button class="primary-action" id="listenPlay">▶ 聽題目</button>
+        <div class="answer-choices" id="listenChoices"></div>
+        <p id="listenResult" class="feedback" role="status"></p>
+        <button class="secondary-action" id="listenNext">下一題</button>
+      </div>
+    </section>
     <section class="lesson-view" id="view-blend">
       <div class="section-heading">
         <div>
           <h2>拼讀 Blend</h2>
-          <p>由左至右拉長每個音，然後越讀越快，合成完整單字。</p>
+          <p>跟着亮起的音逐個讀，再一口氣讀完整個字。p、t、k 要短而清楚。</p>
         </div>
       </div>
       <div class="practice-tool">
@@ -520,7 +588,7 @@
         <div class="sound-chips" id="blendChips"></div>
         <p class="challenge-word" id="blendWord">sat</p>
         <div class="action-row" style="justify-content:center">
-          <button class="primary-action" id="playBlend" type="button">▶ 慢讀再合拼</button>
+          <button class="primary-action" id="playBlend" type="button">▶ 逐音拼讀</button>
           <button class="secondary-action" id="nextBlend" type="button">下一個字</button>
         </div>
         <div class="feedback" id="blendFeedback">先逐個指住 s · a · t，再不停頓地讀出 sat。</div>
@@ -545,6 +613,7 @@
         <p class="level-note" id="segmentLevelNote">短元音 CVC：每個單字有三個清楚音素。</p>
         <p class="challenge-label">How many sounds can you hear?</p>
         <p class="challenge-word" id="segmentWord">ship</p>
+        <button class="primary-action" id="hearWord">▶ 聽單字</button>
         <div class="answer-choices" id="segmentChoices"></div>
         <div class="sound-chips" id="segmentReveal" hidden></div>
         <button class="secondary-action" id="nextSegment" type="button">下一題</button>
@@ -556,7 +625,7 @@
       <div class="section-heading">
         <div>
           <h2>Tricky Words</h2>
-          <p>先找出可以拼讀的部分，再記住暫時不合已學規則的部分。點字可聽讀，再點一次標記已學會。</p>
+          <p>先找出可以拼讀的部分，再記住暫時不合已學規則的部分。點一下聽讀並標記，再點一下重聽並取消標記。</p>
         </div>
       </div>
       <div class="tricky-grid" id="trickyGrid"></div>
@@ -571,7 +640,7 @@
       </div>
       <div class="routine-grid">
         <article class="routine"><div class="routine-number">2</div><h3>重溫 · 2分鐘</h3><p>快速重讀昨日2至4張音卡。小朋友先講音，不講字母名稱。</p></article>
-        <article class="routine"><div class="routine-number">3</div><h3>新音 · 3分鐘</h3><p>每日只教一個新音：聽例字、看口形、在空中寫字母，再說一個同音開首的字。</p></article>
+        <article class="routine"><div class="routine-number">3</div><h3>新音 · 3分鐘</h3><p>每日只教一個新音：聽例字、看口形、在空中寫字母，再找出例字中對應的字母。</p></article>
         <article class="routine"><div class="routine-number">3</div><h3>拼讀拆音 · 3分鐘</h3><p>用新音拼兩個字，再把其中一個字拆成獨立音素。每個音都要由左至右指讀。</p></article>
         <article class="routine"><div class="routine-number">2</div><h3>Tricky word與句子 · 2分鐘</h3><p>讀一個tricky word，再讀一句含有今日新音的短句，結束時稱讚具體進步。</p></article>
       </div>
@@ -579,11 +648,12 @@
         <h3>五階段學習路線</h3>
         <ul>
           <li>Phase 1：先玩押韻、節奏、環境聲音和口頭分音遊戲。</li>
-          <li>Phase 2：由 s, a, t, p, i, n 開始，盡快拼出 sat、pin、tap 等字。</li>
+          <li>Phase 2：由 s, a, t, i, p, n 開始，盡快拼出 sat、pin、tap 等字。</li>
           <li>Phase 3：學常見雙字母音和三字母音，例如 sh、ch、ai、igh。</li>
           <li>Phase 4：不急着加新音，集中練相連輔音，例如 stop、frog、tent。</li>
           <li>Phase 5：比較同音不同寫法、分離二合字母和同一字母的不同讀音。</li>
         </ul>
+        <p>每組先聽辨，再拼讀和拆音。小朋友能獨立拼出兩個字、拆出一個字，隔天重溫仍然讀得出，就可以試下一組。遇到未學的寫法，先由大人示範。</p>
       </aside>
     </section>
 
@@ -622,7 +692,7 @@
       { g: "b", ipa: "/b/", word: "bus", spellings: "b, bb", type: "consonant", group: 3, tip: "雙唇輕合後放開並發聲，喉嚨會震動。" },
 
       { g: "ai", ipa: "/eɪ/", word: "rain", spellings: "ai, ay, a-e", type: "vowel", group: 4, tip: "由 /e/ 平滑滑向 /ɪ/，兩個字母合作發一個音。" },
-      { g: "j", ipa: "/dʒ/", word: "jam", spellings: "j, g, ge, dge", type: "consonant", group: 4, tip: "先做很短的 /d/，立即接有聲的 /zh/。" },
+      { g: "j", ipa: "/dʒ/", word: "jam", spellings: "j, g, ge, dge", type: "consonant", group: 4, tip: "舌頭先擋住氣流，再放開並摩擦發聲，喉嚨有震動。" },
       { g: "oa", ipa: "/əʊ/", word: "boat", spellings: "oa, ow, o-e", type: "vowel", group: 4, tip: "英式讀音由輕音平滑滑向圓唇音。" },
       { g: "ie", ipa: "/aɪ/", word: "pie", spellings: "ie, igh, i-e, y", type: "vowel", group: 4, tip: "先張口，再平滑滑向短 /ɪ/。" },
       { g: "ee", ipa: "/iː/", word: "sheep", spellings: "ee, ea, e, y", type: "vowel", group: 4, tip: "嘴角向兩旁拉，聲音平穩地拉長。" },
@@ -636,13 +706,13 @@
       { g: "oo", ipa: "/uː/", word: "moon", spellings: "oo, u-e, ue, ew", type: "vowel", group: 5, tip: "嘴唇收圓，平穩地拉長 oo 音。" },
 
       { g: "y", ipa: "/j/", word: "yes", spellings: "y", type: "consonant", group: 6, tip: "舌前部抬高，快速滑向下一個元音。" },
-      { g: "x", ipa: "/ks/", word: "box", spellings: "x", type: "consonant", group: 6, tip: "先讀短 /k/，立即接 /s/，中間不要加元音。" },
-      { g: "ch", ipa: "/tʃ/", word: "chin", spellings: "ch, tch", type: "consonant", group: 6, tip: "先做很短的 /t/，立即接 /sh/。" },
+      { g: "x", ipa: "/ks/", word: "box", spellings: "x", type: "consonant", group: 6, tip: "這裏有兩個音。先讀短 /k/，立即接 /s/，中間不要加元音。" },
+      { g: "ch", ipa: "/tʃ/", word: "chin", spellings: "ch, tch", type: "consonant", group: 6, tip: "舌頭先擋住氣流，再放開送氣，一口氣讀成一個音。" },
       { g: "sh", ipa: "/ʃ/", word: "ship", spellings: "sh", type: "consonant", group: 6, tip: "嘴唇稍向前，安靜地送出長氣流。" },
       { g: "th", ipa: "/θ/", word: "thin", spellings: "th", type: "consonant", group: 6, tip: "舌尖輕放上下牙之間，送氣但不要讓喉嚨震動。" },
       { g: "th", ipa: "/ð/", word: "this", spellings: "th", type: "consonant", group: 6, tip: "舌尖輕放上下牙之間，送氣並讓喉嚨震動。" },
 
-      { g: "qu", ipa: "/kw/", word: "queen", spellings: "qu", type: "consonant", group: 7, tip: "先讀短 /k/，立即把嘴唇收圓滑向 /w/。" },
+      { g: "qu", ipa: "/kw/", word: "queen", spellings: "qu", type: "consonant", group: 7, tip: "這裏有兩個音。先讀短 /k/，立即把嘴唇收圓滑向 /w/。" },
       { g: "ou", ipa: "/aʊ/", word: "cloud", spellings: "ou, ow", type: "vowel", group: 7, tip: "由張口音快速滑向圓唇音。" },
       { g: "oi", ipa: "/ɔɪ/", word: "coin", spellings: "oi, oy", type: "vowel", group: 7, tip: "由圓唇音平滑滑向 /ɪ/。" },
       { g: "ue", ipa: "/uː/", word: "blue", spellings: "ue, oo, u-e, ew", type: "vowel", group: 7, tip: "嘴唇收圓，平穩地拉長 /oo/ 音。" },
@@ -651,14 +721,14 @@
       { g: "ur ir", ipa: "/ɜː/", word: "bird", spellings: "ur, ir, er, ear", type: "vowel", group: 7, tip: "讀英式長音，舌頭放鬆，尾部不要捲舌。" },
       { g: "ear", ipa: "/ɪə/", word: "hear", spellings: "ear, eer, ere", type: "vowel", group: 7, tip: "由短 /ɪ/ 平滑滑向輕 /ə/，不要分成兩拍。" },
       { g: "air", ipa: "/eə/", word: "chair", spellings: "air, are, ear", type: "vowel", group: 7, tip: "由 /e/ 平滑滑向輕 /ə/，英式讀音不捲舌。" },
-      { g: "ure", ipa: "/ʊə/", word: "pure", spellings: "ure, our", type: "vowel", group: 7, tip: "由短 /ʊ/ 平滑滑向輕 /ə/；先聽完整例字再模仿。" },
+      { g: "ure", ipa: "/ʊə/", word: "pure", spellings: "ure, our", type: "vowel", group: 7, tip: "由短 /ʊ/ 平滑滑向輕 /ə/；pure 的 /p/ 後還有 /j/，英式口音亦可把 /ʊə/ 讀成 /ɔː/。" },
       { g: "s si", ipa: "/ʒ/", word: "vision", spellings: "s, si, ge", type: "consonant", group: 7, tip: "口形像 /sh/，但要讓喉嚨持續震動；這個音常在字的中間。" }
     ];
 
     const levelNotes = [
       "短元音 CVC：先穩定地把三個音連起來。",
       "雙字母音：兩個字母可以合作發一個音。",
-      "長元音：練習 ai、ee、igh、oa 等常見寫法。",
+      "元音組合：比較 book 和 moon，兩個 oo 的讀音不同。",
       "相連輔音：每個輔音都要讀到，但中間不要加 /uh/。",
       "進階寫法：練習分離二合字母和同音的不同寫法。"
     ];
@@ -738,6 +808,8 @@
 
     const segmentLevels = [
       [
+        { word: "pin", parts: ["p", "i", "n"] }, { word: "red", parts: ["r", "e", "d"] },
+        { word: "cup", parts: ["c", "u", "p"] },
         { word: "sun", parts: ["s", "u", "n"] }, { word: "net", parts: ["n", "e", "t"] },
         { word: "pig", parts: ["p", "i", "g"] }, { word: "jam", parts: ["j", "a", "m"] },
         { word: "kit", parts: ["k", "i", "t"] }, { word: "run", parts: ["r", "u", "n"] },
@@ -746,6 +818,7 @@
         { word: "pot", parts: ["p", "o", "t"] }, { word: "cap", parts: ["c", "a", "p"] }
       ],
       [
+        { word: "this", parts: ["th", "i", "s"] },
         { word: "shop", parts: ["sh", "o", "p"] }, { word: "chat", parts: ["ch", "a", "t"] },
         { word: "thin", parts: ["th", "i", "n"] }, { word: "moth", parts: ["m", "o", "th"] },
         { word: "ring", parts: ["r", "i", "ng"] }, { word: "song", parts: ["s", "o", "ng"] },
@@ -790,7 +863,7 @@
       "/p/": "p", "/b/": "b", "/t/": "t", "/d/": "d", "/k/": "k", "/g/": "g",
       "/f/": "f", "/v/": "v", "/θ/": "theta", "/ð/": "eth", "/s/": "s", "/z/": "z",
       "/ʃ/": "sh", "/ʒ/": "zh", "/h/": "h", "/tʃ/": "ch", "/dʒ/": "j", "/m/": "m",
-      "/n/": "n", "/ŋ/": "ng", "/l/": "l", "/r/": "../phonics-examples/red", "/w/": "w", "/j/": "y",
+      "/n/": "n", "/ŋ/": "ng", "/l/": "l", "/r/": "r", "/w/": "w", "/j/": "y",
       "/iː/": "i-long", "/ɪ/": "i-short", "/e/": "e", "/æ/": "a", "/ɑː/": "ar", "/ɒ/": "o-short",
       "/ɔː/": "or", "/ʊ/": "u-short", "/uː/": "u-long", "/ʌ/": "uh", "/ɜː/": "ur", "/ə/": "schwa",
       "/eɪ/": "ai", "/aɪ/": "igh", "/ɔɪ/": "oi", "/əʊ/": "oa", "/aʊ/": "ow",
@@ -808,7 +881,7 @@
     };
 
     const state = {
-      filter: "all",
+      filter: "1",
       selectedSound: sounds.find((sound) => sound.g === "s" && sound.ipa === "/s/"),
       blendLevel: 0,
       blendIndex: 0,
@@ -825,64 +898,76 @@
     const dictionaryLink = document.getElementById("dictionaryLink");
     const playPhonemeButton = document.getElementById("playPhoneme");
     const playExampleButton = document.getElementById("playExample");
-    let activePhonemeAudio = null;
-
-    function britishVoice() {
-      const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-      const preferredName = /Daniel|Serena|Kate|Stephanie|Oliver|Arthur/i;
-      return voices.find((voice) => voice.lang.toLowerCase() === "en-gb" && voice.localService && preferredName.test(voice.name))
-        || voices.find((voice) => voice.lang.toLowerCase() === "en-gb" && preferredName.test(voice.name))
-        || voices.find((voice) => voice.lang.toLowerCase() === "en-gb" && voice.localService)
-        || voices.find((voice) => voice.lang.toLowerCase() === "en-gb");
+    const el = id => document.getElementById(id);
+    const tone = ipa => phonemeAudioFiles[ipa];
+    const wordFile = word => 'words/' + word;
+    const slow = () => el('pace').value === 'slow';
+    let current = null;
+    function stopAudio() {
+      if (!current) return;
+      current.abort();
+      current = null;
+      el('status').textContent = '已停止，可以重新播放。';
     }
-
-    function speak(text, rate = 0.62) {
-      if (!("speechSynthesis" in window)) return;
-      speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "en-GB";
-      utterance.rate = rate;
-      utterance.pitch = 1.04;
-      const voice = britishVoice();
-      if (voice) utterance.voice = voice;
-      speechSynthesis.speak(utterance);
-    }
-
-    function speakPhoneme(sound) {
-      const fileName = phonemeAudioFiles[sound.ipa];
-      if (!fileName) return Promise.resolve();
-      if (activePhonemeAudio) {
-        activePhonemeAudio.pause();
-        activePhonemeAudio.currentTime = 0;
-      }
-      activePhonemeAudio = new Audio(`assets/phonemes/${fileName}.m4a?v=20260812-2`);
-      activePhonemeAudio.playbackRate = 0.78;
-      activePhonemeAudio.preservesPitch = true;
-      return new Promise((resolve) => {
-        activePhonemeAudio.addEventListener("ended", resolve, { once: true });
-        activePhonemeAudio.addEventListener("error", () => {
-          soundTip.textContent = "音檔暫時未能播放，請改按右邊的英式例字再試。";
-          resolve();
-        }, { once: true });
-        activePhonemeAudio.play().catch(resolve);
+    el('stop').onclick = stopAudio;
+    el('pace').onchange = stopAudio;
+    window.addEventListener('pagehide',stopAudio);
+    // Keep one media element unlocked across the entire sequence on mobile.
+    const player = new Audio();
+    function clip(file, signal) {
+      return new Promise((resolve,reject) => {
+        let finished = false;
+        function finish(error) {
+          if(finished) return;
+          finished = true;
+          clearTimeout(timer);
+          player.onended = player.onerror = null;
+          signal.removeEventListener('abort',cancel);
+          if(error) { player.pause(); reject(error); }
+          else resolve();
+        }
+        const cancel = () => finish(new Error('cancel'));
+        const timer = setTimeout(()=>finish(new Error('timeout')),15000);
+        signal.addEventListener('abort',cancel);
+        player.src = 'assets/phonics-clear/' + file + '.wav';
+        player.onended = () => finish();
+        player.onerror = () => finish(new Error('audio'));
+        player.preservesPitch = true;
+        player.playbackRate = slow() && file.startsWith('words/') ? .87 : 1;
+        player.play().catch(error=>{ if(!signal.aborted) finish(error); });
       });
     }
-
-    function playRecordedWord(word, playbackRate = 0.82) {
-      if (activePhonemeAudio) {
-        activePhonemeAudio.pause();
-        activePhonemeAudio.currentTime = 0;
-      }
-      activePhonemeAudio = new Audio(`assets/phonics-examples/${word}.m4a?v=20260812-2`);
-      activePhonemeAudio.playbackRate = playbackRate;
-      activePhonemeAudio.preservesPitch = true;
-      activePhonemeAudio.addEventListener("error", () => speak(word), { once: true });
-      return activePhonemeAudio.play().catch(() => speak(word));
+    async function play(sequence) {
+      stopAudio();
+      const controller = current = new AbortController();
+      const signal = controller.signal;
+      try {
+        for (const [file,label,node] of sequence) {
+          if(signal.aborted) return;
+          el('status').textContent = '正在播放 · ' + label;
+          node?.classList.add('playing');
+          const clear = () => node?.classList.remove('playing');
+          signal.addEventListener('abort',clear,{once:true});
+          try { await clip(file,signal); }
+          finally { if(!signal.aborted) clear(); signal.removeEventListener('abort',clear); }
+          if(slow()) await new Promise(resolve=>setTimeout(resolve,360));
+        }
+        if(!signal.aborted) el('status').textContent = '到你了！試試自己讀一次。';
+        return !signal.aborted;
+      } catch {
+        if(!signal.aborted) el('status').textContent = '未能播放，請檢查網絡，再按一次播放。';
+      } finally { if(current===controller) current=null; }
     }
-
-    function playRecordedExample(sound) {
-      return playRecordedWord(sound.word, 0.74);
+    function repeats(sound,blind=false) {
+      const short = ['/p/','/t/','/k/','/b/','/d/','/g/','/w/','/j/','/tʃ/','/dʒ/'].includes(sound.ipa);
+      const count = slow() ? (short ? 3 : 2) : 1;
+      return Array.from({length:count},(_,i)=>[tone(sound.ipa),(blind?'聽音':sound.ipa)+' · '+(i+1)+' / '+count,blind?null:focusLetter]);
     }
+    function speakPhoneme(sound) { return play(repeats(sound)); }
+    function playRecordedWord(word) { return play([[wordFile(word),word]]); }
+    function playRecordedExample(sound) { return playRecordedWord(sound.word); }
+    function demo(sound) { return play([...repeats(sound),[wordFile(sound.word),sound.word,focusWord]]); }
+    el('demo').onclick=()=>demo(state.selectedSound);
 
     function renderSounds() {
       soundGrid.innerHTML = "";
@@ -890,7 +975,7 @@
         state.filter === "all"
         || String(sound.group) === state.filter
       ));
-      document.getElementById("soundCount").textContent = `${visible.length} sounds`;
+      document.getElementById("soundCount").textContent = `${visible.length} 張音卡`;
 
       visible.forEach((sound) => {
         const button = document.createElement("button");
@@ -898,37 +983,58 @@
         button.className = `sound-card ${sound.type}${sound === state.selectedSound ? " active" : ""}`;
         button.innerHTML = `<span class="grapheme">${sound.g}</span><span class="ipa">${sound.ipa}</span><span class="example">${sound.word}</span>`;
         button.setAttribute("aria-label", `${sound.g}, ${sound.ipa}, example ${sound.word}`);
-        button.addEventListener("click", () => selectSound(sound));
+        button.addEventListener("click", () => { selectSound(sound); demo(sound); });
         soundGrid.appendChild(button);
       });
     }
 
-    function selectSound(sound) {
+    function selectSound(sound,eventScroll=true) {
+      stopAudio();
       state.selectedSound = sound;
+      const goal = [
+        ['起步 · 短元音','先學 s、a、t，再拼 sat。學到 i、p、n 後，試讀 pin。','sat','pin'],
+        ['溫習 · 換一個音','先讀 sat，再把 s 換成 c，聽聽有甚麼變化。','cat','red'],
+        ['鞏固 · 五個短元音','用手指逐音點讀 dog，再合起來讀。','dog','cup'],
+        ['進階 · 兩個字母一個音','找出 rain 裏的 ai，再找出 boat 裏的 oa。','rain','boat'],
+        ['比較 · 兩種 oo','比較 moon 和 book，留意嘴唇和音長的變化。','moon','book'],
+        ['辨音 · 留意喉嚨','讀 thin 和 this，輕摸喉嚨，哪個 th 會震動？','thin','this'],
+        ['挑戰 · 同音不同寫法','先讀 bird，再找出 cloud 裏的 ou。完成後試試拼讀第 4、5 級。','bird','cloud']
+      ][sound.group-1];
+      el('goal').textContent='第 '+sound.group+' 組  ·  '+goal[0];
+      el('task').textContent=goal[1];
+      el('toBlend').textContent='拼讀 '+goal[2];
+      el('toSegment').textContent='拆音 '+goal[3];
+      el('toBlend').onclick=()=>practice('blend',goal[2]);
+      el('toSegment').onclick=()=>practice('segment',goal[3]);
       focusLetter.textContent = sound.g;
       focusIpa.textContent = sound.ipa;
-      focusWord.textContent = sound.word;
+      const spelling = sound.g.split(' ').find(g=>sound.word.includes(g));
+      const start = sound.word.indexOf(spelling);
+      focusWord.innerHTML = sound.word.slice(0,start)+'<mark>'+spelling+'</mark>'+sound.word.slice(start+spelling.length);
       focusSpellings.textContent = `第 ${sound.group} 組 · 常見寫法：${sound.spellings}`;
-      soundTip.textContent = `${sound.tip} 先聽 ${sound.word}，再模仿目標音。`;
+      soundTip.textContent = `${sound.tip} 聽完 ${sound.word}，試讀黃色部分。`;
       dictionaryLink.href = `https://dictionary.cambridge.org/pronunciation/english/${encodeURIComponent(sound.word)}`;
-      playPhonemeButton.textContent = `▶ 慢速英式音素 ${sound.ipa}`;
-      playExampleButton.textContent = `▶ 慢速英式例字 ${sound.word}`;
+      playPhonemeButton.textContent = `▶ 單聽 ${sound.ipa}`;
+      playExampleButton.textContent = `▶ 例字 ${sound.word}`;
       renderSounds();
-      if (window.matchMedia("(max-width: 850px)").matches) {
+      if (eventScroll && window.matchMedia("(max-width: 850px)").matches) {
         document.querySelector(".sound-focus").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
     document.querySelectorAll("[data-filter]").forEach((button) => {
       button.addEventListener("click", () => {
+        stopAudio();
         state.filter = button.dataset.filter;
         document.querySelectorAll("[data-filter]").forEach((item) => item.classList.toggle("active", item === button));
-        renderSounds();
+        selectSound(state.filter==="all" ? state.selectedSound : sounds.find(s=>s.group===Number(state.filter)),false);
       });
     });
 
     document.querySelectorAll("[data-view]").forEach((button) => {
       button.addEventListener("click", () => {
+        stopAudio();
+        if(button.dataset.view==="listen") newListen();
         document.querySelectorAll("[data-view]").forEach((item) => item.classList.toggle("active", item === button));
         document.querySelectorAll(".lesson-view").forEach((view) => view.classList.toggle("active", view.id === `view-${button.dataset.view}`));
       });
@@ -949,18 +1055,81 @@
     }
 
     function ipaForPart(part, word) {
+      if (part === "a" && ["path","plant"].includes(word)) return "/ɑː/";
       if (part === "th") return word === "this" ? "/ð/" : "/θ/";
       if (part === "oo") return ["moon", "spoon"].includes(word) ? "/uː/" : "/ʊ/";
       return graphemeIpa[part];
     }
 
-    function playPart(part, item) {
-      const ipa = ipaForPart(part, item.word);
-      const sound = sounds.find((candidate) => candidate.ipa === ipa);
-      return sound ? speakPhoneme(sound) : Promise.resolve();
+    function practice(mode,word) {
+      const levels=mode==='blend'?blendLevels:segmentLevels;
+      const level=levels.findIndex(items=>items.some(item=>item.word===word));
+      state[mode+'Level']=level;
+      state[mode+'Index']=levels[level].findIndex(item=>item.word===word);
+      document.querySelector('[data-view="'+mode+'"]').click();
+      if(mode==='blend') renderBlend(); else renderSegment();
+      document.querySelector('.lesson-modes').scrollIntoView({block:'start'});
+    }
+    el('toListen').onclick=()=>{
+      document.querySelector('[data-view="listen"]').click();
+      document.querySelector('.lesson-modes').scrollIntoView({block:'start'});
+    };
+    let target;
+    function newListen() {
+      stopAudio();
+      const group = state.selectedSound.group;
+      const pool=sounds.filter(s=>s.group===group);
+      const pick=list=>list[Math.floor(Math.random()*list.length)];
+      const anchor=state.selectedSound;
+      const pair=pool.filter(s=>s.g===anchor.g);
+      const choices=pair.length===2 ? pair : [anchor];
+      while(choices.length<3 && pair.length!==2) {
+        choices.push(pick(pool.filter(s=>!choices.some(c=>c.g===s.g || c.ipa===s.ipa))));
+      }
+      target=pick(choices);
+      el('listenPrompt').textContent='第 '+group+' 組 · '+(pair.length===2?'哪個字有你聽到的音？':'哪張音卡配得上這個音？');
+      el('listenResult').textContent='先按「聽題目」，可以重聽。';
+      el('listenChoices').replaceChildren();
+      while(choices.length){
+        const s=pick(choices);
+        choices.splice(choices.indexOf(s),1);
+        const b=document.createElement('button');
+        b.className='answer-choice';
+        b.textContent=pair.length===2?s.word:pool.filter(c=>c.g===s.g).length>1?s.g+' · '+s.word:s.g;
+        b.disabled=true;
+        b.onclick=()=>{
+          b.classList.add(s===target?'good':'try');
+          el('listenResult').textContent=s===target?'答對了！跟讀 '+s.ipa+' · '+s.word+'。':'這是 '+s.ipa+'。重聽題目，再試一次。';
+          if(s===target) {
+            for(const choice of el('listenChoices').children) choice.disabled=true;
+            play([[tone(s.ipa),s.ipa],[wordFile(s.word),s.word]]);
+          }
+          else el('listenPlay').click();
+        };
+        el('listenChoices').append(b);
+      }
+    }
+    el('listenPlay').onclick=async()=>{
+      const q=target;
+      const completed=await play(repeats(q,true));
+      if(target===q && completed) {
+        for(const b of el('listenChoices').children) b.disabled=false;
+      }
+    };
+    el('listenNext').onclick=newListen;
+    function playPart(part,item){
+      return speakPhoneme(sounds.find(s=>s.ipa===ipaForPart(part,item.word)));
+    }
+    function soundOut(item,id) {
+      const clips=item.parts.map((part,i)=>{
+        const ipa=ipaForPart(part,item.word);
+        return [tone(ipa),part+' '+ipa,el(id).children[i]];
+      });
+      return play([...clips,[wordFile(item.word),item.word,el(id==='blendChips'?'blendWord':'segmentWord')]]);
     }
 
     function renderBlend() {
+      stopAudio();
       const item = currentBlendItem();
       const container = document.getElementById("blendChips");
       container.innerHTML = "";
@@ -974,21 +1143,15 @@
         container.appendChild(button);
       });
       document.getElementById("blendWord").textContent = item.word;
-      document.getElementById("blendFeedback").textContent = `先逐個指住 ${item.parts.join(" · ")}，再不停頓地讀出 ${item.word}。`;
+      document.getElementById("blendFeedback").textContent = `先逐個指住 ${item.parts.join(" · ")}，再讀出 ${item.word}。試讀短句　${item.sentence}`;
       document.getElementById("blendLevelNote").textContent = levelNotes[state.blendLevel];
       document.querySelectorAll("[data-blend-level]").forEach((button) => {
         button.classList.toggle("active", Number(button.dataset.blendLevel) === state.blendLevel);
       });
     }
 
-    document.getElementById("playBlend").addEventListener("click", async () => {
-      const item = currentBlendItem();
-      for (const part of item.parts) {
-        await playPart(part, item);
-        await new Promise((resolve) => setTimeout(resolve, 70));
-      }
-      playRecordedWord(item.word, 0.72);
-    });
+    el('playBlend').onclick=()=>soundOut(currentBlendItem(),'blendChips');
+    el('hearWord').onclick=()=>playRecordedWord(currentSegmentItem().word);
 
     document.getElementById("nextBlend").addEventListener("click", () => {
       const words = blendLevels[state.blendLevel];
@@ -1009,6 +1172,7 @@
     }
 
     function renderSegment() {
+      stopAudio();
       const item = currentSegmentItem();
       document.getElementById("segmentWord").textContent = item.word;
       document.getElementById("segmentReveal").hidden = true;
@@ -1040,7 +1204,7 @@
       document.getElementById("segmentFeedback").textContent = count === item.parts.length
         ? `答對了！${item.word} 有 ${item.parts.length} 個音：${item.parts.join(" · ")}。`
         : `再聽一次：${item.parts.join(" · ")}。字母組合可以只代表一個音。`;
-      playRecordedWord(item.word, 0.74);
+      soundOut(item,'segmentReveal');
     }
 
     document.getElementById("nextSegment").addEventListener("click", () => {
@@ -1083,7 +1247,7 @@
       });
     }
 
-    renderSounds();
+    selectSound(state.selectedSound,false);
     renderBlend();
     renderSegment();
     renderTrickyWords();
