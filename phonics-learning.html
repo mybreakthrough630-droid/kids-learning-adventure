@@ -516,7 +516,7 @@
           <h2>今日學音</h2>
           <p>每日選一張，聽聲音、看口形提示，再讀例字。</p>
         </div>
-        <span class="help-text" id="soundCount">47 sounds</span>
+        <span class="help-text" id="soundCount"></span>
       </div>
 
       <div class="filters" id="soundFilters" aria-label="七組常用字母音">
@@ -713,11 +713,12 @@
       { g: "th", ipa: "/θ/", word: "thin", spellings: "th", type: "consonant", group: 6, tip: "舌尖輕放上下牙之間，送氣但不要讓喉嚨震動。" },
       { g: "th", ipa: "/ð/", word: "this", spellings: "th", type: "consonant", group: 6, tip: "舌尖輕放上下牙之間，送氣並讓喉嚨震動。" },
 
-      { g: "qu", ipa: "/kw/", word: "queen", spellings: "qu", type: "consonant", group: 7, tip: "這裏有兩個音。先讀短 /k/，立即把嘴唇收圓滑向 /w/。" },
+      { g: "qu", ipa: "/kw/", word: "queen", spellings: "qu", type: "consonant", group: 7, tip: "先聽 queen 的開頭。嘴唇先收圓，發出 /k/ 後立刻接 /w/，中間不要停頓或加元音。" },
       { g: "ou", ipa: "/aʊ/", word: "cloud", spellings: "ou, ow", type: "vowel", group: 7, tip: "由張口音快速滑向圓唇音。" },
       { g: "oi", ipa: "/ɔɪ/", word: "coin", spellings: "oi, oy", type: "vowel", group: 7, tip: "由圓唇音平滑滑向 /ɪ/。" },
       { g: "ue", ipa: "/uː/", word: "blue", spellings: "ue, oo, u-e, ew", type: "vowel", group: 7, tip: "嘴唇收圓，平穩地拉長 /oo/ 音。" },
-      { g: "er", ipa: "/ə/", word: "farmer", spellings: "er", type: "vowel", group: 7, tip: "在英式詞尾讀輕而短的弱音，不要捲舌或用力。" },
+      { g: "er", ipa: "/ə/", word: "farmer", spellings: "er", type: "vowel", group: 7, tip: "重音在 far，字尾 er 放輕、讀短。嘴巴放鬆，聽聽它跟 her 的長音有甚麼不同。" },
+      { g: "er", ipa: "/ɜː/", word: "her", spellings: "er, ir, ur", type: "vowel", group: 7, tip: "單獨讀 her 時，er 跟 bird 的 ir 一樣，聲音平穩、稍長。比較 farmer 字尾輕短的 er。" },
       { g: "ar", ipa: "/ɑː/", word: "car", spellings: "ar, a", type: "vowel", group: 7, tip: "嘴巴張開，聲音拉長；英式讀音不捲舌。" },
       { g: "ur ir", ipa: "/ɜː/", word: "bird", spellings: "ur, ir, er, ear", type: "vowel", group: 7, tip: "讀英式長音，舌頭放鬆，尾部不要捲舌。" },
       { g: "ear", ipa: "/ɪə/", word: "hear", spellings: "ear, eer, ere", type: "vowel", group: 7, tip: "由短 /ɪ/ 平滑滑向輕 /ə/，不要分成兩拍。" },
@@ -930,7 +931,8 @@
         const cancel = () => finish(new Error('cancel'));
         const timer = setTimeout(()=>finish(new Error('timeout')),15000);
         signal.addEventListener('abort',cancel);
-        player.src = 'assets/phonics-clear/' + file + '.wav?v=uk-female-3';
+        const version = ['qu','schwa'].includes(file) ? 'qu-er-4' : 'uk-female-3';
+        player.src = 'assets/phonics-clear/' + file + '.wav?v=' + version;
         player.onended = () => finish();
         player.onerror = () => finish(new Error('audio'));
         player.preservesPitch = true;
@@ -968,7 +970,13 @@
     function speakPhoneme(sound) { return play(repeats(sound)); }
     function playRecordedWord(word) { return play([[wordFile(word),word]]); }
     function playRecordedExample(sound) { return playRecordedWord(sound.word); }
-    function demo(sound) { return play([...repeats(sound),[wordFile(sound.word),sound.word,focusWord]]); }
+    function needsContext(sound) { return sound.g === 'qu' || sound.g === 'er'; }
+    function demo(sound) {
+      const example = [wordFile(sound.word),sound.word,focusWord];
+      const clips = [...repeats(sound),example];
+      if (needsContext(sound)) clips.unshift(example);
+      return play(clips);
+    }
     el('demo').onclick=()=>demo(state.selectedSound);
 
     function renderSounds() {
@@ -1009,6 +1017,7 @@
       el('toBlend').onclick=()=>practice('blend',goal[2]);
       el('toSegment').onclick=()=>practice('segment',goal[3]);
       focusLetter.textContent = sound.g;
+      el('demo').textContent = needsContext(sound) ? '▶ 例字 → 發音 → 例字' : '▶ 聽音再聽例字';
       focusIpa.textContent = sound.ipa;
       const spelling = sound.g.split(' ').find(g=>sound.word.includes(g));
       const start = sound.word.indexOf(spelling);
@@ -1084,7 +1093,7 @@
       const pick=list=>list[Math.floor(Math.random()*list.length)];
       const anchor=state.selectedSound;
       const pair=pool.filter(s=>s.g===anchor.g);
-      const choices=pair.length===2 ? pair : [anchor];
+      const choices=pair.length===2 ? [...pair] : [anchor];
       while(choices.length<3 && pair.length!==2) {
         choices.push(pick(pool.filter(s=>!choices.some(c=>c.g===s.g || c.ipa===s.ipa))));
       }
