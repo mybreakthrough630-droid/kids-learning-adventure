@@ -1,0 +1,38 @@
+.cover{display:block;aspect-ratio:1;background:url(assets/fairytale/quest.png) 0 0/200% 200% no-repeat}
+.cover.music{background-position:100% 0}.cover.post{background-position:0 100%}.cover.detective{background-position:100% 100%}
+.menu-page .card .cover{margin:-14% 0 -12%;position:relative;z-index:-1}
+.menu-page .card{isolation:isolate;min-width:0}
+.menu-page .card h2{margin:12px 0 4px}.menu-page .card p{padding:0 8px;margin:6px auto;font-size:15px}
+.quest{--deep:#216d5c;--light:#dcf5de;--wash:#f4fbed;background:radial-gradient(#fff9 2px,transparent 2px) 0 0/22px 22px,linear-gradient(145deg,var(--light),#ffefcb);min-height:100vh;color:#433548;font-weight:700}
+.quest.music{--deep:#6640a5;--light:#ebdefd;--wash:#faf4ff}
+.quest.post{--deep:#ad4528;--light:#ffdcc8;--wash:#fff6ee}
+.quest main{width:min(780px,96%);margin:auto;padding:10px 0 38px}
+.quest nav,#banner,#bar,#actions,#record,.row,.orders,.keypad{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.quest nav,#bar{justify-content:space-between}
+.quest nav{padding:0 5px 12px}.quest a,.quest h1,#status{color:var(--deep);text-decoration:none}
+.quest button,.quest select{padding:10px 15px;border-radius:15px;box-shadow:0 4px 0 #64422425;touch-action:manipulation}
+.quest select{background:white;border:2px solid var(--light);color:#965207;font-weight:900}
+.quest .primary{background:var(--deep);color:white;box-shadow:0 4px 0 #40233c44}
+#banner{justify-content:flex-start;overflow:hidden;flex-wrap:nowrap;border-radius:27px;background:linear-gradient(110deg,white,var(--wash));padding-right:14px;gap:4%}
+#portrait{width:25%;flex:none;clip-path:ellipse(85% 92% at 12% 45%)}
+.quest h1{font-size:clamp(22px,4vw,36px);margin:0 0 6px}
+#play{margin-top:14px;padding:18px;background:#fffdf8;border-radius:28px;box-shadow:0 7px 0 #855a3c22;text-align:center}
+#status{font-size:20px;margin:14px 0}
+#field{border-radius:22px;padding:16px;background:var(--wash);border:2px dashed var(--light)}
+#actions,#record:not(:empty),#report:not(:empty){margin-top:17px}
+#record span,.result{padding:7px 10px;background:var(--light);border-radius:12px}
+.result{margin:5px auto;text-align:left}.result.bad{background:#ffe3d6;color:#903118}.result.good{background:#dcf6e8;color:#195d46}
+.path{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px;width:min(100%,335px);margin:auto}
+.path button{aspect-ratio:1;background:#b8e3a2;color:#38653b;font-size:22px;padding:0;border:2px solid #96ce84;position:relative}
+.quest #field button:disabled{opacity:1;cursor:default}
+.path button.chosen{background:#fff3c2;border-color:#e5b545}
+.keypad{align-items:flex-start;flex-wrap:nowrap;gap:1.6%;padding:24px 0;background:linear-gradient(transparent 22%,#c9884c 22% 29%,transparent 29% 65%,#c9884c 65% 72%,transparent 72%)}
+.keypad button{padding:0;background:var(--key);color:#45313c;width:14%;height:var(--h);font-size:clamp(15px,3vw,23px);border:2px solid #fff9}
+.keypad button:before,.keypad button:after{content:'•';display:block;color:#65412680;font-size:24px}
+.quest #field .lit{background:#fff49c;outline:4px solid #f5a123;z-index:1;transform:translateY(-6px);box-shadow:0 6px 18px #f8be44}
+.quest .orders{display:grid;grid-template-columns:repeat(var(--cols),1fr);max-width:580px;margin:auto;gap:9px}
+.orders>div{background:white;border-radius:15px;border:2px solid #f5d4bd;padding:5px 0}
+.quest .orders span,.quest .row span{width:clamp(45px,8vw,74px);margin:auto}
+.quest .row button{padding:5px}.quest .target span{width:86px;margin:auto}
+.quest .target{margin-bottom:13px}
+@media(max-width:540px){.quest main{font-size:14px}.quest button,.quest select{padding:10px}.quest #play{padding:12px 8px}#field{padding:10px 6px}#banner{font-size:13px}#bar{justify-content:center;gap:5px}#status{font-size:17px}.quest .row{gap:7px}.quest .path button{padding:0}.quest .keypad button{padding:0}.quest .orders{gap:5px}#record{gap:4px}#record span{padding:6px}.quest .path{max-width:284px}}
