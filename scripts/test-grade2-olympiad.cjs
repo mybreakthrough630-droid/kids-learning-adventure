@@ -5,6 +5,8 @@ const vm=require('node:vm');
 const path=require('node:path');
 const root=path.join(__dirname,'..');
 const api=require(path.join(root,'grade2-olympiad-core.js'));
+const island={window:{}};
+vm.runInNewContext(fs.readFileSync(path.join(root,'island.js'),'utf8'),island);
 const nums=s=>(s.match(/\d+/g)||[]).map(Number);
 const arithmetic=s=>Function(`return (${s.replace(/＋/g,'+').replace(/－|−/g,'-').replace(/×/g,'*').replace(/÷/g,'/').replace(/（/g,'(').replace(/）/g,')')})`)();
 function expected(q){
@@ -28,7 +30,9 @@ let checked=0,equalities=0;
 let seed=20261212;const originalRandom=Math.random;
 Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
 function checkSteps(q){
-  for(const line of q.steps){
+  const [ask,answer]=island.window.Island.extra(q);
+  assert(ask && answer && !/undefined|NaN|Infinity/.test(ask+answer));
+  for(const line of [...q.steps,answer.replaceAll('−','－')]){
     const remainder=line.match(/(\d+) ÷ (\d+) ＝ (\d+)，餘 (\d+)/);
     if(remainder){const [,a,b,c,r]=remainder.map(Number);assert.equal(Math.floor(a/b),c);assert.equal(a%b,r);equalities++;continue;}
     for(const m of line.matchAll(/([\d\s＋－×÷（）]+) ＝ (\d+)/g)){assert.equal(arithmetic(m[1]),Number(m[2]),`${q.topic}/${q.level}: ${line}`);equalities++;}

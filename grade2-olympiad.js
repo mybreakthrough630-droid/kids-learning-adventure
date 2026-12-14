@@ -4,6 +4,11 @@
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let topic='patterns',level=1,current=null,round=0,answered=false,assisted=false,sound=true,audio=null,previous='';
+  const island=window.Island;
+  if(island && topics.some(t=>t.id===island.state.last)){
+    topic=island.state.last;
+    level=island.state.level;
+  }
   let scores={};try{scores=JSON.parse(localStorage.getItem('grade2-math-score')||'{}')||{};}catch(e){}
   const icons={
     spark:'M12 3 15 9 22 10 17 15 18 22 12 19 6 22 7 15 2 10 9 9Z',
@@ -49,7 +54,7 @@
   }
   function format(value){if(current.format==='time')return `${Math.floor(value/60)} 時 ${value%60} 分`;return String(value);}
   function menus(){
-    $('topics').innerHTML=topics.map((t,i)=>`<button type="button" class="topic ${topic===t.id?'active':''}" data-topic="${t.id}" aria-pressed="${topic===t.id}">${icon(t.icon)}<span>${t.title}</span><small>${String(i+1).padStart(2,'0')}</small></button>`).join('');
+    $('topics').innerHTML=topics.map((t,i)=>`<button type="button" class="topic ${topic===t.id?'active':''}" data-topic="${t.id}" aria-pressed="${topic===t.id}">${island?island.portrait(i):icon(t.icon)}<span>${t.title}</span><small>${island?.earned(t.id)?"★":String(i+1).padStart(2,'0')}</small></button>`).join('');
     $('levels').innerHTML=Array.from({length:5},(_,i)=>`<button type="button" class="level ${level===i+1?'active':''}" data-level="${i+1}" aria-pressed="${level===i+1}" aria-label="${i+1} 星">${'★'.repeat(i+1)}</button>`).join('');
   }
   function render(){
@@ -61,20 +66,52 @@
     $('diagramNote').textContent=current.art.type==='bars'?'線段表示數量關係，長度非按比例。':current.art.type==='animals'?'動物圖代表種類；動物的數量請看題目及標示。':current.art.type==='algebra'?'圖案之間的加號表示相加；同一水果的數值在同一題內不變。':'觀察圖中資料，再回到問題想一想。';
     $('answers').innerHTML=current.options.map((v,i)=>`<button type="button" class="answer ${current.format==='time'?'time':''}" data-value="${v}" aria-label="選項 ${'甲乙丙丁'[i]}：${format(v)}${current.unit}">${format(v)}${current.unit?`<small>${esc(current.unit)}</small>`:''}</button>`).join('');
     $('feedback').className='feedback';$('feedback').textContent='看清題目，慢慢想。';$('solution').hidden=true;$('steps').replaceChildren();updateScore();
+    $('bonus').hidden=true;
+    $('hint').disabled=false;
+    island?.decorate(current,topics);
   }
   function updateScore(){$('score').textContent=`本項 ${level} 星 · 已獨立答對 ${Number(scores[`${topic}-${level}`])||0} 題`;}
   function explain(){assisted=true;$('steps').innerHTML=current.steps.map(s=>`<li>${esc(s)}</li>`).join('');$('checkNote').textContent=`回到題目檢查：答案是 ${format(current.answer)}${current.unit}。你能說出第一步為甚麼這樣做嗎？`;$('solution').hidden=false;}
-  function tone(perfect){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume().then(()=>{[523,659,perfect?784:587].forEach((f,i)=>{const osc=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.12;osc.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.3);osc.connect(g);g.connect(audio.destination);osc.start(t);osc.stop(t+.32);osc.onended=()=>{osc.disconnect();g.disconnect();};});}).catch(()=>{});}catch(e){}}
-  function check(button){if(answered)return;answered=true;const ok=Number(button.dataset.value)===current.answer;
-    $('answers').querySelectorAll('button').forEach(b=>{b.disabled=true;if(Number(b.dataset.value)===current.answer)b.classList.add('correct');});
-    if(ok){if(!assisted){let k=`${topic}-${level}`;scores[k]=(Number(scores[k])||0)+1;try{localStorage.setItem('grade2-math-score',JSON.stringify(scores));}catch(e){}}$('feedback').className='feedback good';$('feedback').textContent='✓ 答對了！一起看看方法，把自己的想法說出來。';}
-    else{button.classList.add('wrong');$('feedback').className='feedback try';$('feedback').textContent=`再想一想。正確答案是 ${format(current.answer)}${current.unit}，下面一起拆解。`;}
-    updateScore();tone(ok);explain();
+  function tone(perfect,stamp){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume().then(()=>{(stamp?[523,659,784,1047,1319,1568]:[523,659,perfect?784:587]).forEach((f,i)=>{const osc=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.12;osc.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.3);osc.connect(g);g.connect(audio.destination);osc.start(t);osc.stop(t+.32);osc.onended=()=>{osc.disconnect();g.disconnect();};});}).catch(()=>{});}catch(e){}}
+  function check(button){
+    if(answered||button.disabled)return;
+    const ok=Number(button.dataset.value)===current.answer;
+    if(!ok){
+      assisted=true;
+      button.disabled=true;
+      button.classList.add('wrong');
+      $('feedback').className='feedback try';
+      $('feedback').textContent='再試一次！'+current.hint;
+      $('feedback').scrollIntoView?.({block:'nearest'});
+      tone(false);
+      return;
+    }
+    answered=true;
+    $('hint').disabled=true;
+    $('answers').querySelectorAll('button').forEach(b=>b.disabled=true);
+    button.classList.add('correct');
+    if(!assisted){
+      const k=topic+'-'+level;
+      scores[k]=(Number(scores[k])||0)+1;
+      try{localStorage.setItem('grade2-math-score',JSON.stringify(scores));}catch(e){}
+    }
+    $('feedback').className='feedback good';
+    $('feedback').textContent=assisted?'答啱了！你肯再想一步，好叻！':'答啱了！試吓講出你的方法。';
+    const stamp=island?.win(current,topics);
+    if(stamp)menus();
+    updateScore();tone(true,stamp);explain();
+    $('bonus').scrollIntoView?.({block:'nearest'});
   }
-  $('topics').addEventListener('click',e=>{let b=e.target.closest('[data-topic]');if(b){topic=b.dataset.topic;render();}});
+  function go(id){
+    topic=id;render();
+    $('topics').querySelector?.('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'});
+    document.querySelector?.('.workspace')?.scrollIntoView({block:'start'});
+  }
+  island?.mount(topics,go,render);
+  $('topics').addEventListener('click',e=>{let b=e.target.closest('[data-topic]');if(b){go(b.dataset.topic);}});
   $('levels').addEventListener('click',e=>{let b=e.target.closest('[data-level]');if(b){level=Number(b.dataset.level);render();}});
   $('answers').addEventListener('click',e=>{let b=e.target.closest('[data-value]');if(b)check(b);});
-  $('next').addEventListener('click',render);$('hint').addEventListener('click',()=>{assisted=true;$('feedback').className='feedback';$('feedback').textContent=`提示：${current.hint}`;});$('explain').addEventListener('click',explain);
+  $('next').addEventListener('click',()=>go(topic));$('hint').addEventListener('click',()=>{assisted=true;$('feedback').className='feedback';$('feedback').textContent=`提示：${current.hint}`;});$('explain').addEventListener('click',()=>{explain();$('solution').scrollIntoView?.({block:'nearest'});});
   $('sound').addEventListener('click',()=>{sound=!sound;$('sound').textContent=`♫ 聲效${sound?'開':'關'}`;$('sound').setAttribute('aria-pressed',String(sound));});
   render();
 })();

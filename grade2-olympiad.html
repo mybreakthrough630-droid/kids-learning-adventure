@@ -4,28 +4,36 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>小二奧數探險社 · Kids Learning Adventure</title>
   <link rel="stylesheet" href="grade2-olympiad.css?v=20261212">
+  <link rel="stylesheet" href="island.css?v=1">
 </head>
 <body>
   <main class="shell">
-    <header class="hero">
-      <div><a class="home" href="index.html" target="_top">← 學習樂園</a><p class="eyebrow">GRADE 2 · THINK, DRAW, DISCOVER</p><h1>小二奧數<span>探險社</span></h1><p class="intro">看圖找線索，試試不同方法。<br>一步一步，把「我不懂」變成「我明白了」！</p><div class="hero-chips"><span>12 個思考專項</span><span>五級漸進挑戰</span><span>隨機題目・圖解教學</span></div></div>
-      <svg class="hero-art" viewBox="0 0 320 230" role="img" aria-label="原創數學探險圖：指南針、數字卡與幾何積木"><defs><linearGradient id="heroG" x2="1" y2="1"><stop stop-color="#99d9d4"/><stop offset="1" stop-color="#479c9d"/></linearGradient><filter id="heroShadow"><feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#294e60" flood-opacity=".15"/></filter></defs><circle cx="170" cy="115" r="100" fill="#e0f1ec"/><g filter="url(#heroShadow)"><rect x="47" y="46" width="92" height="106" rx="16" fill="#fff" transform="rotate(-12 90 100)"/><text x="69" y="110" font-size="54" fill="#2e7581" font-family="sans-serif" font-weight="bold">2</text><path d="m219 49 42 73h-84z" fill="#efb86a" stroke="#b17b38" stroke-width="3"/><rect x="200" y="137" width="70" height="61" rx="12" fill="url(#heroG)"/><circle cx="148" cy="142" r="55" fill="#fff7df" stroke="#d4a74d" stroke-width="5"/><circle cx="148" cy="142" r="43" fill="none" stroke="#e5d4a3" stroke-width="2"/><path d="m148 106 17 49-17-9-17 9z" fill="#e37e68"/><path d="m148 178-17-49 17 9 17-9z" fill="#4a8796"/><circle cx="148" cy="142" r="5" fill="#fff"/></g><path d="m266 27 3 9 10 1-8 6 2 10-8-6-8 5 3-10-7-7 10 1z" fill="#edb955"/><circle cx="53" cy="182" r="8" fill="#d88477"/><path d="M282 161v18m-9-9h18M33 54v12m-6-6h12" stroke="#7bb5b2" stroke-width="3" stroke-linecap="round"/></svg>
+    <header class="islandHead">
+      <div><a class="home" href="index.html" target="_top">← 學習樂園</a>
+        <h1>小二奧數<span>探險社</span></h1>
+        <p>遊遍 12 個小島，每島答對 3 題，收集動物貼紙！</p></div>
+      <div class="voyage" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button id="albumBtn"></button>
     </header>
+    <dialog id="book"><form method="dialog"><button class="quiet">關閉 ✕</button></form><h2>我的海島貼紙冊</h2><p>點小動物，去牠的小島玩。</p><div id="collection"></div></dialog>
+    <p id="storageNote" hidden>瀏覽器未能儲存進度，今次仍可以繼續玩。</p>
     <div class="layout">
-      <aside class="topics-panel"><div class="section-label">選一個探險任務</div><nav id="topics" aria-label="小二奧數專項"></nav><p class="side-tip">一、二星：建立方法<br>三星：靈活應用<br>四、五星：進階推理<br><small>可自由選級，不設倒數計時。</small></p></aside>
+      <aside class="topics-panel"><div class="section-label">12 島探險地圖</div><nav id="topics" aria-label="小二奧數專項"></nav><p class="side-tip">一、二星：建立方法<br>三星：靈活應用<br>四、五星：進階推理<br><small>可自由選級，不設倒數計時。</small></p></aside>
       <section class="workspace" aria-labelledby="topicTitle">
-        <div class="workspace-top"><span class="chapter" id="chapter"></span><button id="sound" class="quiet" type="button" aria-pressed="true">♫ 聲效開</button></div>
+        <div class="workspace-top"><div class="mode"><button id="story">海島闖關</button><button id="original">經典練習</button></div><span id="stamps"></span><span class="chapter" id="chapter"></span><button id="sound" class="quiet" type="button" aria-pressed="true">♫ 聲效開</button></div>
         <h2 id="topicTitle"></h2><p class="topic-description" id="topicDescription"></p>
         <div class="level-row"><div id="levels" class="levels" aria-label="選擇一至五星"></div><span id="score" class="score" aria-live="polite"></span></div>
-        <div class="question-panel"><div class="question-meta"><span id="round"></span><span id="levelName"></span></div><h3 id="question"></h3><div id="art" class="art" aria-label="題目圖解"></div><p class="diagram-note" id="diagramNote"></p></div>
+        <div class="question-panel"><div class="question-meta"><span id="round"></span><span id="levelName"></span></div><div class="speech"><div id="friend"></div><h3 id="question"></h3></div><div id="art" class="art" aria-label="題目圖解"></div><div id="playground"></div><p class="diagram-note" id="diagramNote"></p></div>
+        <button type="button" class="quiet" id="pencil" aria-controls="scratch" aria-expanded="false">✎ 畫圖計數</button>
+        <section id="scratch" hidden><select id="ink" aria-label="筆色"><option value="#205f92">藍色筆</option><option value="#d95441">紅色筆</option></select> <button class="quiet" id="undo">退一步</button> <button class="quiet" id="wipe">擦乾淨</button><canvas width="1000" height="390" id="sketch" aria-label="手寫計算區"></canvas></section>
         <fieldset class="answer-field"><legend>選出你的答案</legend><div id="answers" class="answers"></div></fieldset>
         <p id="feedback" class="feedback" role="status" aria-live="polite">看清題目，慢慢想。</p>
-        <div class="actions"><button id="hint" type="button" class="secondary">✧ 給我提示</button><button id="explain" type="button" class="secondary">看看解題方法</button><button id="next" type="button" class="primary">隨機下一題 →</button></div>
-        <section id="solution" class="solution" hidden aria-labelledby="solutionTitle"><div class="solution-heading"><span>✦</span><div><p class="eyebrow">LET’S THINK TOGETHER</p><h3 id="solutionTitle">一步一步想清楚</h3></div></div><ol id="steps"></ol><p class="check-note" id="checkNote"></p></section>
+        <div class="actions"><button id="hint" type="button" class="secondary">✧ 給我提示</button><button id="explain" type="button" class="secondary">看看解題方法</button><button id="next" type="button" class="primary">下一題 →</button><button type="button" class="secondary" id="forward">下一島</button></div>
+        <div id="bonus" hidden></div><section id="solution" class="solution" hidden aria-labelledby="solutionTitle"><div class="solution-heading"><span>✦</span><div><p class="eyebrow">LET’S THINK TOGETHER</p><h3 id="solutionTitle">一步一步想清楚</h3></div></div><ol id="steps"></ol><p class="check-note" id="checkNote"></p></section>
       </section>
     </div>
     <footer>為小二設計的原創思考練習。先理解方法，再挑戰星級；四、五星可由家長陪伴討論。</footer>
   </main>
-  <script src="grade2-olympiad-core.js?v=20261212-review1"></script><script src="grade2-olympiad.js?v=20261212-review1"></script>
+  <script src="grade2-olympiad-core.js?v=island1"></script><script src="island.js?v=1"></script><script src="grade2-olympiad.js?v=island1"></script>
 </body>
 </html>
