@@ -1,0 +1,49 @@
+.tilepic,.lesson-tab.picture:before{display:block;background-image:url(assets/fairytale/library.png);background-size:303% 303%;background-position:var(--x,0%) var(--y,0%);aspect-ratio:1;flex:none}
+.tilepic.tale{background-image:url(assets/fairytale/values.png);background-size:405% 304%}
+.lesson-tab.picture{padding-left:72px;min-height:76px}
+.lesson-tab.picture:before{content:"";width:52px;height:52px;border-radius:16px}
+.booknav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px auto}
+.booknav a,.booklink,.homelink{background:#fff9e9;border:2px solid #f0cd84;padding:9px 14px;border-radius:16px;color:#70411c;text-decoration:none;font-weight:800;display:inline-block;font-size:16px}
+.booklink{margin-bottom:10px}
+.library,.library *{box-sizing:border-box}
+.library{color:#503825;background:radial-gradient(circle at 10% 0,#fff5d8,transparent 50%),linear-gradient(#e0f7fc,#fff5e2);font:600 17px/1.55 "Segoe UI","Microsoft JhengHei",sans-serif;margin:0;min-height:100vh}
+.library main{max-width:1160px;width:95%;margin:auto;padding:4px 0 30px}
+.library h1,.library h2,.library p{margin:0}
+.library h1{font-size:clamp(25px,4vw,39px);line-height:1.25}
+.shelfhead{display:flex;gap:20px;align-items:center;background:#fffaf0;border-radius:26px;border:2px solid white;box-shadow:0 5px 0 #c984382b;overflow:hidden;margin:14px auto 22px;padding-right:15px}
+.shelfhead .tilepic{width:clamp(96px,17vw,155px);border-radius:0 40% 40% 0}
+.shelfhead p{color:#855731;margin-top:6px}
+.library .shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.library .shelf a,.library .shelf button{padding:0 0 16px;cursor:pointer;font:inherit;background:#fff8e6;border:3px solid #e2af61;border-radius:24px;overflow:hidden;box-shadow:0 5px 0 #ba8240;text-decoration:none;color:inherit;text-align:center}
+.library .shelf :is(a,button):hover{transform:translateY(-3px);border-color:#b97121}
+.shelf strong,.shelf small{display:block;padding:0 6px}
+.shelf strong{font-size:21px;margin-top:8px}
+.shelf small{font-size:15px;color:#815331}
+.crop{display:block;overflow:hidden}
+.crop .tilepic,.crop .poster{margin:-8% 0}
+.poster{display:block;aspect-ratio:1;background:url(assets/fairytale/quest.png) 0 0/200% 200%}
+
+.library .group{margin:20px 0 12px;font-size:20px}
+.guidehead{display:flex;align-items:center;gap:14px;justify-content:center;text-align:left;background:#fff8e9;padding:10px;border-radius:22px;border:2px solid #e7c384;margin-bottom:12px}
+.guidehead .tilepic{width:clamp(75px,13vw,120px);border-radius:17px}
+.guidehead h1{font-size:clamp(20px,4vw,32px);margin:0;color:#5f361d}
+.guidehead p{margin:3px 0;font-size:15px}
+.guidehead .score{margin-left:auto}
+.library .stories{grid-template-columns:repeat(5,minmax(0,1fr))}
+.library .stories strong{font-size:18px}
+.library .stories button{background:white;border-color:#f6d496}
+.page{display:grid;grid-template-columns:32% 1fr;gap:24px;align-items:start;background:#fffdf6;padding:20px;border-radius:24px;box-shadow:0 5px 0 #edcf9f}
+.page .tilepic{border-radius:20px}
+.page p{font-size:clamp(19px,2vw,23px);line-height:1.8;margin-top:7px;font-weight:500}
+.library fieldset{border:0;margin:18px 0;padding:16px 20px;border-radius:20px;background:#fff}
+.library legend{padding:6px 13px;background:#186a65;color:white;border-radius:12px;font-size:19px}
+.library label{display:inline-flex;gap:6px;padding:10px;margin:4px;border:2px solid #d1ded9;border-radius:14px;cursor:pointer;align-items:center}
+.library input{accent-color:#126658;width:18px;height:18px;flex:none}
+.library label:has(:checked){border-color:#126658;background:#effcf5}
+.library label.no{background:#ffe7df;border-color:#cb693f}
+.library label.yes{background:#dbf8d8;border-color:#4c9346}
+.library output{display:block;color:#175958;margin-top:7px}
+.library .action{border:none;background:#146a65;color:white;border-radius:15px;padding:12px 18px;font:inherit;cursor:pointer;margin:6px 6px 0 0}
+.reflection{background:#fff2c9;border-radius:20px;padding:18px;margin:14px 0}
+@media(max-width:900px){.library .shelf,.library .stories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.library .shelf,.library .stories{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shelfhead{gap:12px}.shelfhead p,.shelf small{font-size:14px}.shelf strong,.library .stories strong{font-size:17px}.page{display:block;padding:14px}.page .tilepic{width:46%;float:left;margin:0 13px 6px 0}.library label{display:flex}.guidehead{gap:7px;flex-wrap:wrap}.guidehead>div{flex:1;min-width:135px}.guidehead .score{font-size:14px}.library fieldset{padding:10px}.library .booknav a{font-size:14px;padding:8px}.shelfhead{padding-block:5px}}

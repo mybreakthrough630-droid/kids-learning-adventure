@@ -379,7 +379,7 @@
       }
     }
   </style>
-</head>
+<link rel="stylesheet" href="library.css?v=1"></head>
 <body>
   <main class="site-shell">
     <header class="topbar">
@@ -387,7 +387,7 @@
         <div class="brand-mark" aria-hidden="true">1+</div>
         <div>
           <h1>Valerie&amp;Hilary冒險樂園</h1>
-          <p class="subtitle">一年級中英文、拼音與數學互動練習</p>
+          <p class="subtitle">中英文、拼音、數學與記憶力遊戲</p>
         </div>
       </div>
       <div class="mode-label">Choose an activity</div>
@@ -420,15 +420,9 @@
 
     <h2 class="activity-menu-title" id="activityMenuTitle" tabindex="-1">學習活動目錄</h2>
     <nav class="switcher" id="activityMenu" aria-labelledby="activityMenuTitle">
-      <button class="lesson-tab" type="button" data-kind="memory" data-icon="♫" data-src="memory-adventure.html?v=quest1" data-title="記憶力小遊戲">記憶力小遊戲<small>八個記憶遊戲・五星挑戰</small></button>
-      <button class="lesson-tab" type="button" data-kind="memory-practice" data-icon="◎" data-src="memory-practice.html?v=20260925b" data-title="記憶力小練習 Memory Practice">
-        記憶力小練習
-        <small>4×3 格・位置、分組與次序</small>
-      </button>
-      <button class="lesson-tab" type="button" data-kind="memory" data-icon="★" data-src="memory-training.html?v=20260925b" data-title="記憶力小冒險 Memory Adventure">
-        記憶力小冒險
-        <small>食物・交通・動物・圖案主題</small>
-      </button>
+      <button class="lesson-tab picture" type="button" data-kind="memory" style="--x:0%;--y:0%" data-src="memory-adventure.html?v=hub" data-title="記憶力小遊戲">記憶力小遊戲<small>10 款遊戲・記位置、次序和旋律</small></button>
+
+
       <button
         class="lesson-tab"
         type="button"
@@ -440,17 +434,8 @@
         活動回憶
         <small>科學・藝術・運動真實相片</small>
       </button>
-      <button
-        class="lesson-tab"
-        type="button"
-        data-kind="reading"
-        data-icon="R"
-        data-src="https://mybreakthrough630-droid.github.io/primary-one-reading-fun-lesson-1/"
-        data-title="閱讀理解 Reading Fun"
-      >
-        閱讀理解
-        <small>10篇圖文閱讀與選擇題</small>
-      </button>
+      <button class="lesson-tab picture" type="button" data-kind="reading" style="--x:50%;--y:100%" data-src="reading.html?lang=zh" data-title="中文閱讀理解">中文閱讀理解<small>10 篇品德故事・讀後思考</small></button>
+      <button class="lesson-tab picture" type="button" data-kind="reading" style="--x:100%;--y:100%" data-src="reading.html?lang=en" data-title="英文閱讀理解">英文閱讀理解<small>10 篇品德故事・10 篇原有故事</small></button>
       <button
         class="lesson-tab"
         type="button"
@@ -506,17 +491,7 @@
         英語拼音
         <small>44個音素、拼讀和Tricky Words</small>
       </button>
-      <button
-        class="lesson-tab"
-        type="button"
-        data-kind="math"
-        data-icon="M"
-        data-src="https://mybreakthrough630-droid.github.io/kids-math-learning-site/?v=dd2ace8"
-        data-title="數學樂園 Maths Fun"
-      >
-        數學練習
-        <small>加減、乘除與文字題</small>
-      </button>
+      <button class="lesson-tab picture" type="button" data-kind="math" style="--x:0%;--y:50%" data-src="math-practice.html" data-title="數學練習">數學練習<small>海洋數學・規律・對稱・代數</small></button>
       <button
         class="lesson-tab"
         type="button"
@@ -532,36 +507,10 @@
         小二奧數
         <small>12 個小島・動手解謎・動物貼紙</small>
       </button>
-      <button
-        class="lesson-tab"
-        type="button"
-        data-kind="shape-pattern"
-        data-icon="◎"
-        data-src="shape-patterns.html?v=20261016a"
-        data-title="圖形規律小偵探"
-      >
-        圖形規律
-        <small>重複・數量・旋轉・位置・五星難度</small>
-      </button>
-      <button class="lesson-tab" type="button" data-kind="symmetry" data-icon="↔" data-src="symmetry.html?v=20261016a" data-title="對稱小畫家">
-        對稱小畫家
-        <small>左右・上下對稱・配對與格仔補圖</small>
-      </button>
-      <button
-        class="lesson-tab"
-        type="button"
-        data-kind="algebra"
-        data-icon="＋"
-        data-src="fruit-algebra.html"
-        data-title="小一奧數：圖像代數"
-      >
-        圖像代數
-        <small>水果・糖果・交通工具・一至五星</small>
-      </button>
-      <button class="lesson-tab" type="button" data-kind="shape-memory" data-icon="♥" data-src="memory-train.html?v=20261001g" data-title="形狀記憶列車">
-        形狀記憶列車
-        <small>形狀・糖果・交通工具・五星難度</small>
-      </button>
+
+
+
+
     </nav>
   </main>
 

@@ -2,7 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id),D=window.AdventureData;
 const type=document.body.dataset.game||new URLSearchParams(location.search).get('game')||location.pathname.match(/memory-(train|candy|animals|differences)\.html$/)?.[1]||'train';
-const names={train:'形狀列車',candy:'糖果小店',animals:'動物回家',differences:'找出變化'};
+const names={train:'形狀記憶列車',candy:'糖果小店',animals:'動物回家',differences:'找出變化'};
 let tokens=type==='candy'?D.candies:type==='animals'?D.animals:D.shapes;
 const config=[{n:3,t:[3000]},{n:4,t:[2500]},{n:5,t:[1500,2000]},{n:6,t:[750,1000,1500]},{n:8,t:[500,1000,2000]}];
 let phase='idle',round=1,puzzle=[],answers=[],times=[],selected=0,sceneIndex=0,found=new Set(),hinted=new Set(),timer=null,generation=0,sound=true,audio=null,musicTimer=null,focusBeforeWin=null;
