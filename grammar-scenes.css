@@ -1,0 +1,21 @@
+.library button.timeDoor{width:100%;display:flex;align-items:center;gap:18px;text-align:left;overflow:hidden;background:#fff6de;padding:0 12px 0 0;margin-bottom:20px}
+.timeDoor strong{display:block;font-size:22px;color:#14675e}
+.moment{display:block;aspect-ratio:1;background-image:url(assets/fairytale/tenses.png);background-size:405% 304%;background-repeat:no-repeat}
+.timeDoor .moment{width:clamp(90px,15vw,135px);flex:none}
+.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;scroll-margin-top:10px}
+.library .snapshot{padding:0 0 10px;overflow:hidden;background:#fff}
+.snapshot strong,.snapshot b,.snapshot span[lang]{display:block;margin:4px 2px;line-height:1.35}
+.snapshot b{color:#10605e}
+.snapshot[aria-pressed=true]{outline:3px solid #198574;background:#dff9ee}
+.deep p,.panel p{line-height:1.8;margin:6px 0}
+.panel h3,.panel h4{color:#165c56;margin:16px 0 7px}
+.example h3{margin-top:0}
+.deep .line{font-size:clamp(18px,2.5vw,24px)}
+.coach{background:#e1f3f4;border-radius:18px;padding:10px 16px}
+.coach h3{margin-top:0}
+.deep details{padding:12px;background:white;border-radius:14px}
+summary{cursor:pointer;color:#116862}
+.quizScene{display:grid;grid-template-columns:35% 1fr;gap:20px;align-items:center;margin:16px 0}
+.quizScene .moment{border-radius:18px}
+.library .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+@media(max-width:640px){.moments{grid-template-columns:1fr 1fr;gap:9px}.snapshot .moment{aspect-ratio:auto;height:auto;width:100%}.snapshot .moment:after{display:block;content:'';padding-top:100%}.snapshot strong,.snapshot b,.snapshot span[lang]{font-size:14px}.library .snapshot{padding-bottom:3px}.quizScene{display:block}.quizScene .moment{width:68%;margin:auto}.library button.timeDoor{font-size:14px;gap:10px}.timeDoor strong{font-size:19px}}

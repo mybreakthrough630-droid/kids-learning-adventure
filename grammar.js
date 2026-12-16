@@ -40,21 +40,117 @@ function bindPicker(){
  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>change(+b.dataset.d));
  change(difficulty);
 }
+const timelineSets=[
+ ['澆花','May','she','water','watered','waters','watering','the plant','阿美','給植物澆水','花盆旁的水壺已經放下，泥土濕了。','水正從壺口流出。','water 是規則動詞，過去式加 ed。'],
+ ['畫船','Ben','he','paint','painted','paints','painting','a boat','阿斌','畫一艘船','他把完成的畫舉起來給大家看。','畫筆正在紙上塗顏色。','paint 加 ed 變成 painted。結尾的 t 後面，ed 讀 /ɪd/。'],
+ ['踩單車','Lily','she','ride','rode','rides','riding','her bike','莉莉','騎單車','她已經停下來休息，單車停在旁邊。','她正在踏着腳踏向前走。','ride 的過去式是 rode。加 ing 時則去掉 e，變成 riding。']
+];
+const timeTitles=['過去 · 昨天','現在 · 平時','現在 · 此刻','未來 · 明天'];
+const timeNames=['一般過去式','一般現在式','現在進行式','未來的計劃'];
+const timeCues=['yesterday','every day','right now','tomorrow'];
+function timePic(r,c,alt){
+ return `<span class="moment" role="img" aria-label="${alt}" style="background-position:${c*100/3}% ${r*50}%"></span>`;
+}
+function timeTexts(r){
+ const [,name,pron,v,past,habit,ing,obj,zh,act,end,now,rule]=timelineSets[r];
+ const he=pron==='she'?'She':'He';
+ return [
+ [past,'did not '+v,'Did',v,zh+'昨天'+['給植物澆了水','畫了一艘船','騎了單車'][r]+'。',end+' '+rule,'Did 表示過去，動詞改回 '+v+'。'],
+ [habit,'does not '+v,'Does',v,zh+'每天都'+act+'。','日曆上有幾個剔號，表示這件事重複發生。'+name+' 是第三人稱單數，所以 '+v+' 加 s。','Does 已配合第三人稱單數，後面的動詞用原形。'],
+ ['is '+ing,'is not '+ing,'Is',ing,zh+'正在'+act+'。',now+' 動作還在進行，用 is 和 '+ing+'。','把 Is 移到最前面，保留 ing。主語換成 I 用 am，換成 they 用 are。'],
+ ['is going to '+v,'is not going to '+v,'Is','going to '+v,zh+'打算明天'+act+'。','看看想像泡泡。事情還未發生，已經有計劃，用 is going to 加原形 '+v+'。','將 Is 移到主語前面，going to 後保留動詞原形。']
+ ].map(([verb,negative,aux,ask,cn,why,explain],c)=>({
+  cn,why,explain,verb,positive:name+' ['+verb+'] '+obj+' '+timeCues[c]+'.',
+  negative:he+' ['+negative+'] '+obj+' '+timeCues[c]+'.',
+  question:'['+aux+'] '+pron+' ['+ask+'] '+obj+' '+timeCues[c]+'?'
+ }));
+}
+function timeLesson(r=0,c=0,origin=-1){
+ const [activity,name,pron,v,past,habit,ing,obj]=timelineSets[r];
+ const lines=timeTexts(r),line=lines[c];
+ render(`<div class="row"><button id="back">← ${origin<0?'課程目錄':'返回本課'}</button><button id="playTime" class="go">看圖挑戰 →</button></div>
+ <div class="panel"><h2>時式小劇場</h2><p>先選一個故事，再點四幅圖。留意同一個動作，時間變了，英文怎樣變？</p>
+ <div class="row">${timelineSets.map(([label],j)=>`<button data-scene="${j}" aria-pressed="${r===j}" class="${r===j?'on':''}">${label}</button>`).join('')}</div>
+ <div class="moments">${lines.map((l,j)=>`<button class="snapshot" data-time="${j}" aria-pressed="${c===j}">${timePic(r,j,l.cn)}<strong>${timeTitles[j]}</strong><span lang="en">${timeCues[j]}</span><b lang="en">${l.verb}</b></button>`).join('')}</div>
+ <div class="example" id="focusTime" tabindex="-1"><h3>${timeNames[c]}</h3><span class="line" lang="en">${filled(line.positive)}</span><p>${line.cn}</p><p>${line.why}</p>
+ <h4>改成問句</h4><span class="line" lang="en">${filled(line.question)}</span><p>${line.explain}</p>
+ <h4>換個情況 · 如果沒有做呢？</h4><span class="line" lang="en">${filled(line.negative)}</span><p>把 not 放在 ${['did','does','is','is'][c]} 後面。${c<2?'後面的動詞用原形 '+v+'。':'其餘部分保留。'}${c===1?'這裏的 not ... every day 表示「並非每天都做」，仍可能有些日子會做。':''}</p></div>
+ <div class="row"><button id="moreTime">下一幅圖 →</button><button id="switchTime">換故事比較</button></div>
+ <h3>同樣講未來，will 和 going to 怎樣用？</h3>
+ <p>已經有打算，可以用 be going to。表示承諾、臨時決定或預測，也常用 will。兩者有時都合適，要看說話的情境。</p>
+ <div class="example">已安排好<span class="line" lang="en">${name} [is going to ${v}] ${obj} tomorrow.</span>作出承諾<span class="line" lang="en">“I [will ${v}] ${obj.replace('her bike','my bike')} tomorrow. I promise!”</span></div>
+ <p>will 後用原形，換主語也不用加 s。問句把 Will 放到前面，否定用 will not，縮寫是 won’t。</p>
+ <div class="example"><span class="line" lang="en">[Will] ${name} ${v} ${obj} tomorrow?</span><span class="line" lang="en">No, ${pron} [won’t].</span></div>
+ <div class="row"><button id="quizTime" class="go">看圖挑戰 · 12 題</button><button id="backEnd">返回</button></div></div>`);
+ $('back').onclick=$('backEnd').onclick=()=>origin<0?menu():lesson(origin);
+ $('playTime').onclick=$('quizTime').onclick=()=>timeQuiz(r,c,origin);
+ const swap=(a,b)=>{timeLesson(a,b,origin);document.querySelector('[data-time="'+b+'"]').focus({preventScroll:true});document.querySelector('.moments').scrollIntoView({block:'start'});};
+ document.querySelectorAll('[data-scene]').forEach(el=>el.onclick=()=>swap(+el.dataset.scene,c));
+ document.querySelectorAll('[data-time]').forEach(el=>el.onclick=()=>swap(r,+el.dataset.time));
+ $('moreTime').onclick=()=>swap(r,(c+1)%4);
+ $('switchTime').onclick=()=>swap((r+1)%3,c);
+}
+function timeQuiz(r,c,origin){
+ const deck=mix(Array.from({length:12},(_,i)=>i));
+ let n=0,wrong=[];
+ function show(){
+  const k=deck[n],a=Math.floor(k/4),b=k%4,all=timeTexts(a),l=all[b];
+  render(`<div class="row"><button id="leave">← 時式小劇場</button>第 ${n+1} / 12 題</div><section class="panel">
+  <h2>看圖，讀時間線索，再選動詞</h2>
+  <div class="quizScene">${timePic(a,b,l.cn)}<div><p>${l.cn}</p><span class="line" lang="en">${l.positive.replace(/\[.*?\]/,'_____')}</span>
+  <div class="row" id="timeOptions"></div></div></div><div id="reply" role="status"></div><button class="go" id="advance" hidden>${n===11?'看成績':'下一題 →'}</button></section>`);
+  $('leave').onclick=()=>timeLesson(r,c,origin);
+  let first=true;
+  for(const item of mix(all)){
+   const button=document.createElement('button');button.textContent=item.verb;
+   button.onclick=()=>{
+    if(item!==l){
+     if(first)wrong.push(k);first=false;button.disabled=true;$('reply').className='wrong';
+     $('reply').textContent='你選了'+timeNames[all.indexOf(item)]+'。看看 '+timeCues[b]+'，這句要表達「'+timeTitles[b]+'」。再試一次！';return;
+    }
+    $('timeOptions').querySelectorAll('button').forEach(x=>x.disabled=true);
+    $('reply').className='';$('reply').textContent='✓ '+l.why;
+    document.querySelector('.quizScene .line').innerHTML=filled(l.positive);
+    $('advance').hidden=false;chime(n===11);
+   };
+   $('timeOptions').append(button);
+  }
+  $('advance').onclick=()=>{
+   if(++n<12){show();return;}
+   render(`<section class="panel"><h2>首次答啱 ${12-wrong.length} / 12 題</h2>${wrong.length?'<h3>重溫時間線索</h3>':'每題都一次答啱！'}${wrong.map(key=>{
+    const line=timeTexts(Math.floor(key/4))[key%4];return '<div class="example"><span class="line">'+filled(line.positive)+'</span>'+line.why+'</div>';
+   }).join('')}<div class="row"><button id="leave">返回教學</button><button id="again" class="go">再挑戰</button></div></section>`);
+   $('leave').onclick=()=>timeLesson(r,c,origin);$('again').onclick=()=>timeQuiz(r,c,origin);
+  };
+ }
+ show();
+}
+function deeper(i){
+ const [rule,l,a,b,why,m,x,y,reason,ask,answer,explain]=sceneNotes[i];
+ const pair=(label,first,second,note)=>`<section class="example"><h3>${label}</h3><span class="line" lang="en">${filled(first)}</span><span class="line" lang="en">${filled(second)}</span><p>${note}</p></section>`;
+ return `<section class="deep"><h3>怎樣判斷？</h3><p>${rule}</p>
+ ${pair('場景一 · '+l,a,b,why)}${pair('場景二 · '+m,x,y,reason)}
+ <div class="coach"><h3>容易混淆的地方</h3><p>${tips[i]}</p></div>
+ <h3>輪到你開口說</h3><p>${ask}</p><details><summary>想好後，看看示範答案</summary><span lang="en" class="line">${filled(answer)}</span><p>${explain}</p></details></section>`;
+}
+
 function menu(){
  render(`<header class="shelfhead"><span class="tilepic" style="--x:50%;--y:50%"></span><div><h1>英語文法</h1><p>Grammar Club · 跟小狗偵探找線索，學會自己造句！</p></div></header>
  <div class="row"><button id="one" class="${level===0?'on':''}">小一 P1</button><button id="two" class="${level===1?'on':''}">小二 P2</button><button id="three" class="${level===2?'on':''}">小三 P3</button><b>⭐ ${ids().reduce((n,i)=>n+(stars[i]||0),0)} / 24</b></div>
+ <button class="timeDoor" id="timeline">${timePic(0,2,'澆花')}<span><strong>時式小劇場 →</strong>昨天、平時、此刻、明天<br>三個故事 · 十二幅圖 · 看圖挑戰</span></button>
  <button id="jump">直接去練習場 ↓</button><h2 class="group">第一站　學文法 · 例句和砌句遊戲</h2>
  <div id="tiles">${ids().map(i=>`<button data-id="${i}"><span class="crop">${picture(i)}</span><small>第 ${i%8+1} 課　${badge(i)}</small><b lang="en">${lessons[i][0]}</b><small>${lessons[i][1]}</small></button>`).join('')}</div>
  <h2 class="group">第二站　練習場</h2><section class="panel"><label>想練習邊課？ <select id="topic" style="max-width:100%;font:inherit;padding:8px;border-radius:12px"><option value="-1">全年級混合挑戰</option>${ids().map(i=>'<option value="'+i+'">'+lessons[i][0]+'</option>').join('')}</select></label>
  ${picker()}<div class="row"><button id="train" class="go">開始練習 →</button></div><p>單課每輪 12 題，混合挑戰每課抽 2 題。單課首次答對 1、8、12 題可分別獲得 1、2、3 粒獎勵星。</p><small>${saved?'最佳星數保存在這個瀏覽器。':'目前只能暫存本次進度。'}</small></section>`);
  bindPicker();
+ $('timeline').onclick=()=>timeLesson();
  $('jump').onclick=()=>$('topic').scrollIntoView({block:'center'});
  $('three').onclick=()=>{level=2;menu();};
  $('one').onclick=()=>{level=0;menu();};$('two').onclick=()=>{level=1;menu();};
  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>lesson(+b.dataset.id));
  $('train').onclick=()=>practice(+$('topic').value);
 }
-const filled=s=>s.replace(/\[(.*?)\]/,'<mark>$1</mark>');
+const filled=s=>s.replace(/\[(.*?)\]/g,'<mark>$1</mark>');
 const header='<div class="row"><button id="back">← 課程目錄</button><b>小';
 function lesson(i){
  const [title,name,rule,a,az,b,bz]=lessons[i];
@@ -62,9 +158,12 @@ function lesson(i){
  `<section class="panel">${picture(i,'lessonpic')}<h2>${title}</h2><h3>${name}</h3><p>${rule}</p><div class="clear"></div>
  <div class="example"><span class="line" lang="en">${filled(a)}</span>${az}</div>
  <div class="example"><span class="line" lang="en">${filled(b)}</span>${bz}</div>
- <details><summary>🔎 進階小教室</summary><p>${tips[i]}</p></details><h3>小試身手 · 依次點選，砌出第一個例子</h3><div id="slots" class="line" lang="en"></div>
+ <div class="quick"><button id="toDrill">直接去課後練習 ↓</button><button id="seeTime">看圖學時式 →</button></div>
+ ${deeper(i)}<h3>小試身手 · 依次點選，砌出這一句</h3><p lang="en">${filled(a.split(' — ')[0])}</p><div id="slots" class="line" lang="en"></div>
  <div class="row" id="choices"></div><div id="reply" role="status"></div>
  <div class="row"><button id="again">重新砌句</button></div>${picker()}<div class="row"><button class="go" id="try">課後練習 →</button></div></section>`);
+ $('toDrill').onclick=()=>$('difficulty').scrollIntoView({block:'center'});
+ $('seeTime').onclick=()=>timeLesson(i%3,({8:1,10:2,15:0,20:0,21:3,23:2})[i]??0,i);
  bindPicker();$('back').onclick=menu;$('try').onclick=()=>practice(i);$('again').onclick=()=>lesson(i);
  const model=a.split(' — ')[0];
  const words=model.replace(/[\[\]]/g,'').split(' '),order=mix(words);
@@ -164,5 +263,5 @@ function practice(topic,repeat){
  }
  show();
 }
-menu();
+if(location.hash==='#time')timeLesson();else menu();
 })();
