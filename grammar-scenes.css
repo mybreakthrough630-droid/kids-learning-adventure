@@ -19,3 +19,11 @@ summary{cursor:pointer;color:#116862}
 .quizScene .moment{border-radius:18px}
 .library .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 @media(max-width:640px){.moments{grid-template-columns:1fr 1fr;gap:9px}.snapshot .moment{aspect-ratio:auto;height:auto;width:100%}.snapshot .moment:after{display:block;content:'';padding-top:100%}.snapshot strong,.snapshot b,.snapshot span[lang]{font-size:14px}.library .snapshot{padding-bottom:3px}.quizScene{display:block}.quizScene .moment{width:68%;margin:auto}.library button.timeDoor{font-size:14px;gap:10px}.timeDoor strong{font-size:19px}}
+
+.twinsTime{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.twinsTime .quizScene{display:block}
+.twinsTime .moment{width:min(100%,190px);margin:auto}
+.twinsTime .line{font-size:clamp(16px,2vw,22px)}
+#timeOptions button{max-width:100%;overflow-wrap:anywhere}
+#timeOptions button.on:disabled{opacity:1}
+@media(max-width:520px){#timeOptions button{font-size:15px}.twinsTime{gap:7px}.twinsTime .quizScene{min-width:0}}
