@@ -8,7 +8,7 @@ function upperRows(i,d){
  function q(text,a,b,c,hint='',why=tips[i]){
  const sentence=text.replace('_','['+a+']');
  const options=[...new Set([a,b,c])];
- rows.set(text+hint,{i,sentence,answer:a,options,why:why+' 正確用法是 '+a+'。',hint,pattern:text.replace(s,'#').replace(n,'#')});
+ rows.set(text+hint,{i,sentence,answer:a,options,why:why+' 正確用法是 '+a+'。',hint:bilingual(hint),pattern:text.replace(s,'#').replace(n,'#')});
  }
  switch(i){
  case 24:q(s+' _ '+ing+' '+obj+(hard?' when the bell rang.':' at four yesterday.'),was,pl?'was':'were','be','用過去進行式描述當時的動作。',s+' 是'+(pl?'複數':'單數')+'主語。');break;

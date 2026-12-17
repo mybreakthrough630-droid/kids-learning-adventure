@@ -52,7 +52,7 @@ function makeRows(i,d){
  function add(text,answer,choices,why,hint=''){
   const sentence=text.replace('_','['+answer+']');
   const options=[...new Set([answer,...choices])];
-  out.set(text+hint,{i,sentence,answer,options,why,hint,pattern:text.replace(/\b(Amy|Ben|Grace|Tom|Lily|Max|Jo|Sam|Eva|Dan|Ruby|Leo|Jack|Paul)\b/g,'#')+hint});
+  out.set(text+hint,{i,sentence,answer,options,why,hint:bilingual(hint),pattern:text.replace(/\b(Amy|Ben|Grace|Tom|Lily|Max|Jo|Sam|Eva|Dan|Ruby|Leo|Jack|Paul)\b/g,'#')+hint});
  }
  const advanced=d>=3;
  for(let k=0;k<12;k++)for(let j=0;j<12;j++){

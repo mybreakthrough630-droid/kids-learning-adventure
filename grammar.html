@@ -33,7 +33,17 @@ progress{width:100%;accent-color:#138272}
 #difficulty .on{background:#ffe393;border-color:#c47a1c;color:#58300b;box-shadow:none}
 #choices button{overflow-wrap:anywhere}
 .line{overflow-wrap:anywhere}
-#topic{font-size:16px}
+#topic{font-size:16px;min-width:0}
+#tiles button,.panel,.row b{overflow-wrap:anywhere}
+#tiles button{display:flex;flex-direction:column;align-items:stretch}
+#tiles b{margin-bottom:0}
+#tiles .meaning{color:#16635e;margin-top:4px}
+#tiles .sample{margin-top:auto;padding-top:4px}
+.panel .topicTitle{margin-bottom:4px;text-wrap:balance}
+.topicTitle small{display:block;font-size:.72em;margin-top:5px}
+.panel .sample{font-weight:bold;color:#95531a}
+.panel .guide,.panel .deep{line-height:1.65}
+@media(max-width:540px){#lessonpic{float:none;display:block;margin:0 auto}.topicTitle{text-align:center}}
 .vowels{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
 .vowels div{flex:1 1 114px;text-align:center;padding:8px 3px;background:white;border-radius:14px}
 .vowels b{font-size:27px;color:#125d56}
@@ -47,4 +57,4 @@ progress{width:100%;accent-color:#138272}
 </style><link rel="stylesheet" href="grammar-scenes.css?v=6"></head>
 <body class="library"><main><nav class="booknav"><a href="index.html" target="_top">← 全部學習主題</a><button id="sound" aria-pressed="true">♫ 聲效開</button></nav>
 <div id="app"></div></main>
-<script src="grammar-data.js?v=1"></script><script src="grammar-bank.js?v=p3"></script><script src="grammar-scenes.js?v=1"></script><script src="grammar-upper.js?v=6"></script><script src="upper-bank.js?v=6"></script><script src="grammar-guides.js?v=1"></script><script src="grammar.js?v=guide1"></script></body></html>
+<script src="grammar-data.js?v=1"></script><script src="grammar-bank.js?v=terms1"></script><script src="grammar-scenes.js?v=1"></script><script src="grammar-upper.js?v=6"></script><script src="upper-bank.js?v=terms1"></script><script src="grammar-guides.js?v=1"></script><script src="grammar-terms.js?v=1"></script><script src="grammar.js?v=terms1"></script></body></html>
