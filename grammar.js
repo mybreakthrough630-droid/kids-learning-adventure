@@ -171,7 +171,7 @@ function timeQuiz(r,c,origin,repeat){
 function deeper(i){
  const [rule,l,a,b,why,m,x,y,reason,ask,answer,explain]=sceneNotes[i];
  const pair=(label,first,second,note)=>`<section class="example"><h3>${label}</h3><span class="line" lang="en">${filled(first)}</span><span class="line" lang="en">${filled(second)}</span><p>${note}</p></section>`;
- return `<section class="deep"><h3>怎樣判斷？</h3><p>${rule}</p>
+ return `<section class="deep">${i<24?'<h3>怎樣判斷？</h3><p>'+rule+'</p>':''}
  ${pair('場景一 · '+l,a,b,why)}${pair('場景二 · '+m,x,y,reason)}
  <div class="coach"><h3>容易混淆的地方</h3><p>${tips[i]}</p></div>
  <h3>輪到你開口說</h3><p>${ask}</p><details><summary>想好後，看看示範答案</summary><span lang="en" class="line">${filled(answer)}</span><p>${explain}</p></details></section>`;
@@ -196,17 +196,46 @@ function menu(){
 }
 const filled=s=>s.replace(/\[(.*?)\]/g,'<mark>$1</mark>');
 const header='<div class="row"><button id="back">← 課程目錄</button><b>小';
+function guideView(i){
+ const [situation,term,model,why,prompt]=guides[i];
+ const vowels=[['A a','apple','蘋果'],['E e','egg','雞蛋'],['I i','insect','昆蟲'],['O o','orange','橙'],['U u','umbrella','雨傘']];
+ return `<section class="guide"><h3>甚麼時候用？</h3><p>${situation}</p><div class="coach">
+ <h3>${i===0?'認識五個常見元音字母':'先弄懂這些字'}</h3>
+ ${i===0?'<strong>A、E、I、O、U</strong><div class="vowels">'+vowels.map(([letter,word,cn])=>'<div><b>'+letter+'</b><br><span lang="en"><mark>an</mark> '+word+'</span><br>'+cn+'</div>').join('')+'</div>':''}
+ <p>${term}</p>${i===0?'<p>先讀出下一個字，聽第一個音。像 apple 就用 <b>an</b>，像 ball 就用 <b>a</b>。字母是寫出來的，聲音是讀出來的。比較 <b>an umbrella</b> 和 <b>a unicorn</b>，兩字都以 U 開頭，但 unicorn 的開頭聽起來像 yes 的 y。</p>':''}</div>
+ <h3>跟着想一想</h3><div class="example"><span class="line" lang="en">${filled(model)}</span><p>${why}</p></div>
+ <div class="checkpoint"><h3>換個情況，你會怎樣選？</h3><p>${prompt}</p><div class="row" id="mini"></div><p role="status" id="miniNote"></p></div>
+ <h3>記住這個用法</h3><p>${lessons[i][2]}</p></section>`;
+}
+function guideBind(i){
+ const [,,,,prompt,answer,other,why]=guides[i];
+ for(const opt of mix([answer,other])){
+  const b=document.createElement('button');b.textContent=opt;b.lang='en';
+  b.onclick=()=>{
+   const good=opt===answer;
+   $('miniNote').textContent=(good?'✓ 答對了！':'再試一次。')+why;
+   b.disabled=true;
+   if(good){
+    $('mini').previousElementSibling.textContent=prompt.replace('___',answer);
+    b.className='on';chime(false);
+    for(const btn of $('mini').children)btn.disabled=true;
+   }
+  };
+  $('mini').append(b);
+ }
+}
+
 function lesson(i){
  const [title,name,rule,a,az,b,bz]=lessons[i];
  render(header+'一二三四五六'[level]+' · 第 '+(i%8+1)+' 課</b></div>'+
- `<section class="panel">${picture(i,'lessonpic')}<h2>${title}</h2><h3>${name}</h3><p>${rule}</p><div class="clear"></div>
+ `<section class="panel">${picture(i,'lessonpic')}<h2>${title}</h2><h3>${name}</h3><div class="quick"><button id="toDrill">直接去課後練習 ↓</button><button id="seeTime">看圖學時式 →</button></div><div class="clear"></div>
+ ${guideView(i)}
  <div class="example"><span class="line" lang="en">${filled(a)}</span>${az}</div>
  <div class="example"><span class="line" lang="en">${filled(b)}</span>${bz}</div>
- <div class="quick"><button id="toDrill">直接去課後練習 ↓</button><button id="seeTime">看圖學時式 →</button></div>
  ${deeper(i)}<h3>小試身手 · 依次點選，砌出這一句</h3><p lang="en">${filled(a.split(' — ')[0])}</p><div id="slots" class="line" lang="en"></div>
  <div class="row" id="choices"></div><div id="reply" role="status"></div>
  <div class="row"><button id="again">重新砌句</button></div>${picker()}<div class="row"><button class="go" id="try">課後練習 →</button></div></section>`);
- $('toDrill').onclick=()=>$('difficulty').scrollIntoView({block:'center'});
+ guideBind(i);$('toDrill').onclick=()=>$('difficulty').scrollIntoView({block:'center'});
  $('seeTime').onclick=()=>timeLesson(i%6,({8:1,10:2,15:0,20:0,21:3,23:2})[i]??0,i);
  bindPicker();$('back').onclick=menu;$('try').onclick=()=>practice(i);$('again').onclick=()=>lesson(i);
  const model=a.split(' — ')[0];
